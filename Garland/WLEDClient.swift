@@ -83,13 +83,13 @@ final class WLEDClient {
         loadSavedGrid()
         if let saved = UserDefaults.standard.string(forKey: hostKey) {
             connect(host: saved)
-        } else {
-            startBrowsing()
         }
+        // Bonjour идёт параллельно: если у платы сменился IP (DHCP), найдём её по имени
+        startBrowsing(keepPhase: host != nil)
     }
 
-    func startBrowsing() {
-        phase = .searching
+    func startBrowsing(keepPhase: Bool = false) {
+        if !keepPhase { phase = .searching }
         browser?.cancel()
         let params = NWParameters()
         params.includePeerToPeer = true
@@ -105,7 +105,11 @@ final class WLEDClient {
                     }
                 }
                 self.discovered = found
-                if self.host == nil, let first = found.values.sorted().first {
+                guard let first = found.values.sorted().first else { return }
+                let currentFailed: Bool
+                if case .error = self.phase { currentFailed = true } else { currentFailed = false }
+                // Нет хоста, или сохранённый IP не отвечает, а по имени плата нашлась — переключаемся
+                if self.host == nil || (currentFailed && !found.values.contains(self.host ?? "")) {
                     self.connect(host: first)
                 }
             }
@@ -119,9 +123,8 @@ final class WLEDClient {
         b.start(queue: .main)
         // Bonjour на iOS часто молчит без разрешения на локальную сеть — не висим вечно.
         Task { [weak self] in
-            try? await Task.sleep(for: .seconds(8))
+            try? await Task.sleep(for: .seconds(10))
             guard let self, self.phase == .searching else { return }
-            self.browser?.cancel()
             self.phase = .error("по Bonjour не найден — введите IP вручную")
         }
     }
@@ -134,7 +137,6 @@ final class WLEDClient {
         let h = newHost.trimmingCharacters(in: .whitespaces)
         guard !h.isEmpty else { return }
         host = h
-        browser?.cancel()
         phase = .connecting
         openUDP()
         Task { await refreshInfo() }
@@ -168,6 +170,10 @@ final class WLEDClient {
         } catch {
             lastError = error.localizedDescription
             phase = .error(error.localizedDescription)
+            // Сохранённый адрес не отвечает — возможно, сменился IP; пробуем имя из Bonjour
+            if let byName = discovered.values.sorted().first, byName != host {
+                connect(host: byName)
+            }
         }
     }
 
@@ -420,6 +426,91 @@ final class WLEDClient {
         (43, "Дождь"), (146, "Шум 2D"), (152, "ДНК"), (188, "Огонь"), (196, "Водопад"),
         (121, "Капли"), (176, "Лиссажу"), (172, "Жизнь"), (166, "Солнце"), (183, "Чёрная дыра"),
     ]
+
+    // MARK: - Имена плат и мастер добавления
+
+    /// Имя для людей: то, что записано в самой плате (`id.name`), если это не заводское «WLED».
+    var displayName: String {
+        if let n = info?.name, n != "WLED" { return n }
+        if let h = host { return Self.friendlyNames[h] ?? h.replacingOccurrences(of: ".local", with: "") }
+        return "Гирлянда"
+    }
+
+    /// Имена, которые пользователь дал платам, по хосту (на случай, если плата их не хранит).
+    static var friendlyNames: [String: String] {
+        get { (UserDefaults.standard.dictionary(forKey: "wled.names") as? [String: String]) ?? [:] }
+        set { UserDefaults.standard.set(newValue, forKey: "wled.names") }
+    }
+
+    /// Записать имя в плату (видно и в веб-интерфейсе WLED).
+    func rename(_ name: String) async {
+        let n = name.trimmingCharacters(in: .whitespaces)
+        guard !n.isEmpty else { return }
+        if let h = host { var m = Self.friendlyNames; m[h] = n; Self.friendlyNames = m }
+        _ = await post(path: "/json/cfg", body: ["id": ["name": n]])
+        await refreshInfo()
+    }
+
+    /// Плата в режиме настройки (точка доступа WLED-AP) всегда отвечает по этому адресу.
+    static let apHost = "4.3.2.1"
+
+    struct APInfo { var mdns: String; var mac: String }
+    struct ScannedNetwork: Identifiable { var ssid: String; var rssi: Int; var id: String { ssid } }
+
+    private static let apSession: URLSession = {
+        let c = URLSessionConfiguration.ephemeral; c.timeoutIntervalForRequest = 3; c.waitsForConnectivity = false
+        return URLSession(configuration: c)
+    }()
+
+    /// Видна ли плата в режиме настройки (телефон подключён к WLED-AP).
+    static func apInfo() async -> APInfo? {
+        guard let (data, _) = try? await apSession.data(from: URL(string: "http://\(apHost)/json/info")!),
+              let j = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+              let mac = j["mac"] as? String else { return nil }
+        return APInfo(mdns: "wled-" + mac.suffix(6), mac: mac)
+    }
+
+    /// Сети, которые видит сама плата (первый вызов запускает скан, результат — со второго).
+    static func apScanNetworks() async -> [ScannedNetwork] {
+        func fetch() async -> [ScannedNetwork] {
+            guard let (data, _) = try? await apSession.data(from: URL(string: "http://\(apHost)/json/net")!),
+                  let j = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+                  let nets = j["networks"] as? [[String: Any]] else { return [] }
+            var seen = Set<String>()
+            return nets.compactMap { n -> ScannedNetwork? in
+                guard let ssid = n["ssid"] as? String, !ssid.isEmpty, !seen.contains(ssid) else { return nil }
+                seen.insert(ssid)
+                return ScannedNetwork(ssid: ssid, rssi: n["rssi"] as? Int ?? -99)
+            }.sorted { $0.rssi > $1.rssi }
+        }
+        var r = await fetch()
+        for _ in 0..<4 where r.isEmpty {
+            try? await Task.sleep(for: .seconds(3))
+            r = await fetch()
+        }
+        return r
+    }
+
+    /// Записать в плату Wi‑Fi, имя и выход ленты, затем перезагрузить. Возвращает true, если плата приняла.
+    static func apProvision(ssid: String, password: String, name: String, ledCount: Int) async -> Bool {
+        func post(_ path: String, _ body: [String: Any]) async -> Bool {
+            var req = URLRequest(url: URL(string: "http://\(apHost)\(path)")!)
+            req.httpMethod = "POST"; req.setValue("application/json", forHTTPHeaderField: "Content-Type")
+            req.httpBody = try? JSONSerialization.data(withJSONObject: body)
+            guard let (data, _) = try? await apSession.data(for: req),
+                  let j = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { return false }
+            return (j["success"] as? Bool) ?? false
+        }
+        let cfg: [String: Any] = [
+            "nw": ["ins": [["ssid": ssid, "psk": password, "ip": [0, 0, 0, 0], "gw": [0, 0, 0, 0], "sn": [255, 255, 255, 0]]]],
+            "id": ["name": name],
+            "hw": ["led": ["total": ledCount, "maxpwr": 1000, "ins": [
+                ["start": 0, "len": ledCount, "pin": [18], "order": 1, "rev": false, "skip": 0, "type": 22, "ref": false, "rgbwm": 0, "freq": 0]]]]
+        ]
+        guard await post("/json/cfg", cfg) else { return false }
+        _ = await post("/json/state", ["rb": true])
+        return true
+    }
 
     // MARK: - Пресеты, плейлист, таймеры (всё хранится и исполняется в WLED)
 

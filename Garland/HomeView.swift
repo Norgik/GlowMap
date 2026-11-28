@@ -9,6 +9,7 @@ struct HomeView: View {
     @Environment(ConstructorEngine.self) private var constructor
     @State private var live = WLEDLiveView()
     @State private var showConstructor = false
+    @AppStorage("ui.advanced") private var advanced = false
 
     @State private var isOn = true
     @State private var brightness: Double = 140
@@ -55,15 +56,17 @@ struct HomeView: View {
                 ToolbarItem(placement: .topBarLeading) {
                     Button { showConnection = true } label: { Image(systemName: wled.isReady ? "wifi" : "wifi.slash") }
                 }
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button { showConstructor = true } label: { Image(systemName: "slider.horizontal.3") }
-                        .accessibilityLabel("Конструктор")
+                if advanced {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button { showConstructor = true } label: { Image(systemName: "slider.horizontal.3") }
+                            .accessibilityLabel("Конструктор")
+                    }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { showMore = true } label: { Image(systemName: "ellipsis.circle") }
                 }
             }
-            .sheet(isPresented: $showConnection) { WLEDView() }
+            .sheet(isPresented: $showConnection) { BoardsView() }
             .sheet(isPresented: $showMore) { MoreView() }
             .sheet(isPresented: $showConstructor) { ConstructorView() }
             .sheet(isPresented: $showColor) { colorSheet }
@@ -89,10 +92,10 @@ struct HomeView: View {
         HStack(spacing: 12) {
             Button { showConnection = true } label: {
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(wled.isReady ? "Гирлянда онлайн" : wled.phase.title).font(.headline)
+                    Text(wled.isReady ? wled.displayName : "Гирлянда не подключена").font(.headline)
                     Text(wled.isReady
-                         ? "\(wled.ledCount) светодиодов · \(wled.addressingMode.title)" + (mapStore.map == nil ? " · карты нет" : (mapStore.map?.cylindrical == true ? " · карта: ёлка" : " · карта: плоская"))
-                         : "нажмите, чтобы подключить")
+                         ? "онлайн · \(wled.ledCount) светодиодов" + (mapStore.map == nil ? " · без карты" : (mapStore.map?.cylindrical == true ? " · карта ёлки" : " · карта есть"))
+                         : (wled.phase == .searching || wled.phase == .connecting ? "ищу в сети…" : "нажмите, чтобы выбрать или добавить"))
                         .font(.caption).foregroundStyle(.secondary)
                 }
             }
@@ -223,7 +226,7 @@ struct HomeView: View {
                 }
             }
             if mapStore.map == nil || wled.addressingMode == .direct {
-                Text("Объёмные эффекты (водопад, дождь, огонь…) идут по форме гирлянды только после загрузки карты в WLED — «⋯ → Карта».")
+                Text("Объёмные эффекты (водопад, дождь, огонь…) пойдут по форме гирлянды после сканирования камерой — «⋯ → Карта».")
                     .font(.caption2).foregroundStyle(.tertiary)
             }
         }

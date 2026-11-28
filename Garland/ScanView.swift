@@ -29,6 +29,8 @@ struct ScanView: View {
     @State private var testLEDOn = false
     @State private var testIndex = 0
     @State private var modeOK: Bool?
+    @State private var uploading = false
+    @State private var uploadOK: Bool?
     @State private var treeMode: Bool
     init(treeMode: Bool = false) { _treeMode = State(initialValue: treeMode) }
     private let sideAngles: [Double] = [0, 90, 180, 270]
@@ -133,7 +135,12 @@ struct ScanView: View {
                                     let map = scanner.treeResult(count: count)
                                     mapStore.save(map)
                                     scanner.resetTree()
-                                    dismiss()
+                                    uploading = true
+                                    Task {
+                                        uploadOK = await wled.uploadLedmap(LedmapExport.grid(from: map))
+                                        uploading = false
+                                        if uploadOK == true { dismiss() }
+                                    }
                                 }
                                 .buttonStyle(.borderedProminent)
                                 Button("Сброс", role: .destructive) { scanner.resetTree() }.buttonStyle(.bordered)
@@ -208,9 +215,23 @@ struct ScanView: View {
                     }
                     Button {
                         mapStore.save(map)
-                        dismiss()
-                    } label: { Label("Сохранить карту", systemImage: "checkmark").frame(maxWidth: .infinity) }
+                        uploading = true
+                        Task {
+                            // Карта сразу уходит в плату — отдельного шага «загрузить» нет
+                            uploadOK = await wled.uploadLedmap(LedmapExport.grid(from: map))
+                            uploading = false
+                            if uploadOK == true { dismiss() }
+                        }
+                    } label: {
+                        HStack { Label("Сохранить и применить", systemImage: "checkmark"); if uploading { ProgressView().tint(.white) } }
+                            .frame(maxWidth: .infinity)
+                    }
                     .buttonStyle(.borderedProminent)
+                    .disabled(uploading)
+                    if uploadOK == false {
+                        Text("Карта сохранена в телефоне, но в плату не загрузилась: \(wled.lastError ?? "нет связи"). Повторить можно в «⋯ → Подробности платы».")
+                            .font(.caption).foregroundStyle(.orange)
+                    }
                     HStack {
                         Button("Дополнить проблемные") { scanner.rescanProblems(using: wled, count: count) }
                             .buttonStyle(.bordered)
