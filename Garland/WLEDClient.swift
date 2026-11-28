@@ -454,7 +454,7 @@ final class WLEDClient {
     /// Плата в режиме настройки (точка доступа WLED-AP) всегда отвечает по этому адресу.
     static let apHost = "4.3.2.1"
 
-    struct APInfo { var mdns: String; var mac: String }
+    struct APInfo { var mdns: String; var mac: String; var name: String? = nil; var ledCount: Int? = nil }
     struct ScannedNetwork: Identifiable { var ssid: String; var rssi: Int; var id: String { ssid } }
 
     private static let apSession: URLSession = {
@@ -467,7 +467,35 @@ final class WLEDClient {
         guard let (data, _) = try? await apSession.data(from: URL(string: "http://\(apHost)/json/info")!),
               let j = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
               let mac = j["mac"] as? String else { return nil }
-        return APInfo(mdns: "wled-" + mac.suffix(6), mac: mac)
+        var info = APInfo(mdns: "wled-" + mac.suffix(6), mac: mac)
+        // Плату могли настроить заранее (имя, длина ленты) — тогда в мастере спрашивать их не нужно
+        if let n = j["name"] as? String, n != "WLED" { info.name = n }
+        if let (d, _) = try? await apSession.data(from: URL(string: "http://\(apHost)/json/cfg")!),
+           let c = try? JSONSerialization.jsonObject(with: d) as? [String: Any] {
+            info.ledCount = configuredLEDCount(cfg: c)
+        }
+        return info
+    }
+
+    /// Длина ленты из конфигурации платы; nil — плата ещё с заводскими 30 светодиодами.
+    nonisolated static func configuredLEDCount(cfg: [String: Any]) -> Int? {
+        guard let hw = cfg["hw"] as? [String: Any], let led = hw["led"] as? [String: Any],
+              let ins = led["ins"] as? [[String: Any]], let len = ins.first?["len"] as? Int,
+              len > 0, len != 30 else { return nil }
+        return len
+    }
+
+    /// Сеть, к которой в прошлый раз успешно подключили гирлянду с этого телефона.
+    static var lastHomeSSID: String? {
+        get { UserDefaults.standard.string(forKey: "wifi.lastSSID") }
+        set { UserDefaults.standard.set(newValue, forKey: "wifi.lastSSID") }
+    }
+
+    /// Какую сеть отметить в мастере: ту, что уже использовали, а иначе — самую сильную рядом с платой.
+    /// iOS не даёт приложению узнать домашнюю сеть телефона без отдельного разрешения Apple.
+    nonisolated static func preferredNetwork(in scanned: [ScannedNetwork], remembered: String?) -> String? {
+        if let r = remembered, scanned.contains(where: { $0.ssid == r }) { return r }
+        return scanned.max(by: { $0.rssi < $1.rssi })?.ssid
     }
 
     /// Сети, которые видит сама плата (первый вызов запускает скан, результат — со второго).

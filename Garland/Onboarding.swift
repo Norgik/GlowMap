@@ -88,6 +88,10 @@ struct AddBoardView: View {
     @State private var ledCount = 200
     @State private var customCount = 150
     @State private var pollTask: Task<Void, Never>?
+    @State private var showAllNetworks = false
+    @State private var pickedByApp = false          // сеть выбрало приложение, а не человек
+    @State private var boardPreconfigured = false   // имя и длина уже записаны в плату
+    @FocusState private var passwordFocused: Bool
 
     var body: some View {
         NavigationStack {
@@ -127,44 +131,66 @@ struct AddBoardView: View {
 
     private var configureView: some View {
         Form {
-            Section("Домашняя сеть Wi‑Fi") {
+            Section {
                 if networks.isEmpty {
                     HStack { ProgressView(); Text("Плата ищет сети…").foregroundStyle(.secondary) }
-                }
-                ForEach(networks) { n in
-                    Button {
-                        ssid = n.ssid
-                    } label: {
-                        HStack {
-                            Image(systemName: ssid == n.ssid ? "checkmark.circle.fill" : "circle")
-                            Text(n.ssid)
-                            Spacer()
-                            Image(systemName: n.rssi > -60 ? "wifi" : (n.rssi > -75 ? "wifi.exclamationmark" : "wifi.slash")).foregroundStyle(.secondary)
+                } else {
+                    HStack {
+                        Image(systemName: "wifi").foregroundStyle(.tint)
+                        Text(ssid.isEmpty ? "Сеть не выбрана" : ssid).font(.body.weight(.semibold))
+                        Spacer()
+                        Button(showAllNetworks ? "Скрыть" : "Другая") { showAllNetworks.toggle() }
+                            .buttonStyle(.borderless)
+                    }
+                    if showAllNetworks {
+                        ForEach(networks) { n in
+                            Button {
+                                ssid = n.ssid; pickedByApp = false; showAllNetworks = false; passwordFocused = true
+                            } label: {
+                                HStack {
+                                    Image(systemName: ssid == n.ssid ? "checkmark.circle.fill" : "circle")
+                                    Text(n.ssid)
+                                    Spacer()
+                                    Image(systemName: n.rssi > -60 ? "wifi" : (n.rssi > -75 ? "wifi.exclamationmark" : "wifi.slash")).foregroundStyle(.secondary)
+                                }
+                            }
+                            .tint(.primary)
                         }
                     }
-                    .tint(.primary)
                 }
                 SecureField("Пароль от этой сети", text: $password)
+                    .focused($passwordFocused)
+                    .textContentType(.password)
+                    .submitLabel(.go)
+                    .onSubmit { if canProvision { Task { await provision() } } }
+            } header: { Text("Домашняя сеть Wi‑Fi") } footer: {
+                Text((pickedByApp ? "Отмечена самая сильная сеть рядом с гирляндой. Если это не ваша — нажмите «Другая». " : "")
+                     + "Пароль можно не набирать: Настройки → Wi‑Fi → ⓘ у своей сети → нажать на пароль → «Скопировать», а здесь вставить.")
             }
-            Section("Гирлянда") {
-                TextField("Название, например Ёлка", text: $name)
-                Picker("Светодиодов", selection: $ledCount) {
-                    Text("100").tag(100); Text("200").tag(200); Text("Другое").tag(-1)
+            if !boardPreconfigured {
+                Section("Гирлянда") {
+                    TextField("Название, например Ёлка", text: $name)
+                    Picker("Светодиодов", selection: $ledCount) {
+                        Text("100").tag(100); Text("200").tag(200); Text("Другое").tag(-1)
+                    }
+                    .pickerStyle(.segmented)
+                    if ledCount == -1 { Stepper("Своё число: \(customCount)", value: $customCount, in: 10...1000, step: 10) }
                 }
-                .pickerStyle(.segmented)
-                if ledCount == -1 { Stepper("Своё число: \(customCount)", value: $customCount, in: 10...1000, step: 10) }
             }
             Section {
                 Button {
                     Task { await provision() }
                 } label: { Label("Подключить", systemImage: "checkmark.circle").frame(maxWidth: .infinity) }
                 .buttonStyle(.borderedProminent)
-                .disabled(ssid.isEmpty || password.isEmpty)
+                .disabled(!canProvision)
             } footer: {
-                Text("Пароль уходит только в плату по её собственной сети и в приложении не хранится. ESP32 работает лишь в сетях 2,4 ГГц — в списке только они.")
+                Text((boardPreconfigured ? "«\(name)», \(ledCount == -1 ? customCount : ledCount) светодиодов — уже записано в плате. " : "")
+                     + "Пароль уходит только в плату по её собственной сети и в приложении не хранится.")
             }
         }
     }
+
+    private var canProvision: Bool { !ssid.isEmpty && !password.isEmpty }
 
     private var waitHomeView: some View {
         VStack(alignment: .leading, spacing: 18) {
@@ -214,8 +240,24 @@ struct AddBoardView: View {
             while !Task.isCancelled {
                 if let info = await WLEDClient.apInfo() {
                     ap = info
+                    // Что уже записано в плате — не спрашиваем заново
+                    if name.isEmpty, let n = info.name { name = n }
+                    if let c = info.ledCount {
+                        if c == 100 || c == 200 { ledCount = c } else { ledCount = -1; customCount = c }
+                    }
+                    boardPreconfigured = info.name != nil && info.ledCount != nil
                     step = .configure
                     networks = await WLEDClient.apScanNetworks()
+                    if ssid.isEmpty {
+                        let remembered = WLEDClient.lastHomeSSID
+                        if let pick = WLEDClient.preferredNetwork(in: networks, remembered: remembered) {
+                            ssid = pick
+                            pickedByApp = pick != remembered
+                        } else {
+                            showAllNetworks = true
+                        }
+                    }
+                    passwordFocused = true
                     return
                 }
                 try? await Task.sleep(for: .seconds(2))
@@ -243,6 +285,7 @@ struct AddBoardView: View {
                 var alive = await BoardsView.boardName(host: host) != nil
                 if !alive { alive = await Self.reachable(host) }
                 if alive {
+                    WLEDClient.lastHomeSSID = ssid
                     wled.connect(host: host)
                     step = .done
                     return
