@@ -100,7 +100,7 @@ struct ConstructorView: View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
                 ForEach(ConstructorSpec.presets, id: \.name) { p in
-                    Button(p.name) { engine.start(p.spec) }
+                    Button(trKey(p.name)) { engine.start(p.spec) }
                         .buttonStyle(.bordered).controlSize(.small)
                 }
             }
@@ -179,7 +179,7 @@ struct ConstructorView: View {
         .background(.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
     }
 
-    private func row(_ title: String, _ v: Binding<Double>, _ r: ClosedRange<Double>, format: @escaping (Double) -> String) -> some View {
+    private func row(_ title: LocalizedStringKey, _ v: Binding<Double>, _ r: ClosedRange<Double>, format: @escaping (Double) -> String) -> some View {
         HStack {
             Text(title).font(.footnote).frame(width: 100, alignment: .leading)
             Slider(value: v, in: r)

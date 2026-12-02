@@ -131,7 +131,7 @@ struct ScanView: View {
                         }
                         if k > 0 {
                             HStack {
-                                Button("Собрать ёлку из \(k) \(k == 1 ? "стороны" : "сторон")") {
+                                Button(k == 1 ? tr("Собрать ёлку из одной стороны") : tr("Собрать ёлку из \(k) сторон")) {
                                     let map = scanner.treeResult(count: count)
                                     mapStore.save(map)
                                     scanner.resetTree()
@@ -150,7 +150,7 @@ struct ScanView: View {
                     if wled.switchingMode || modeOK == nil {
                         HStack { ProgressView(); Text("Перевожу WLED в прямой режим (снимаю карту, перезагрузка ~15 с)…").font(.footnote) }
                     } else if modeOK == false {
-                        Label(wled.lastError ?? "WLED не в прямом режиме", systemImage: "exclamationmark.triangle").foregroundStyle(.red).font(.footnote)
+                        Label(wled.lastError ?? tr("WLED не в прямом режиме"), systemImage: "exclamationmark.triangle").foregroundStyle(.red).font(.footnote)
                     }
                     Text("1. Поставьте телефон неподвижно так, чтобы вся гирлянда была в кадре. Выключите яркий свет.")
                         .font(.footnote)
@@ -190,7 +190,7 @@ struct ScanView: View {
                     Button("Остановить", role: .destructive) { scanner.cancel() }
                         .buttonStyle(.bordered)
                     if let b = scanner.lastBlob {
-                        Text(String(format: "пик %.0f · шум %.1f · уверенность %.1f · второй пик %.0f%%",
+                        Text(String(format: tr("пик %.0f · шум %.1f · уверенность %.1f · второй пик %.0f%%"),
                                     b.peak, b.noise, b.confidence, b.secondPeakRatio * 100))
                             .font(.caption.monospacedDigit()).foregroundStyle(.secondary)
                     }
@@ -209,7 +209,7 @@ struct ScanView: View {
                     Text("достроено между соседями: \(map.estimatedCount) · сомнительных: \(map.ambiguousCount) · не найдено: \(map.missingIndices.count) · проходов: \(scanner.passCount)")
                         .font(.caption).foregroundStyle(.secondary)
                     if !map.missingIndices.isEmpty {
-                        Text("Не найдены: " + map.missingIndices.prefix(30).map { "\($0 + 1)" }.joined(separator: ", ") +
+                        Text(tr("Не найдены: ") + map.missingIndices.prefix(30).map { "\($0 + 1)" }.joined(separator: ", ") +
                              (map.missingIndices.count > 30 ? "…" : ""))
                             .font(.caption).foregroundStyle(.secondary)
                     }
@@ -229,7 +229,7 @@ struct ScanView: View {
                     .buttonStyle(.borderedProminent)
                     .disabled(uploading)
                     if uploadOK == false {
-                        Text("Карта сохранена в телефоне, но в плату не загрузилась: \(wled.lastError ?? "нет связи"). Повторить можно в «⋯ → Подробности платы».")
+                        Text("Карта сохранена в телефоне, но в плату не загрузилась: \(wled.lastError ?? tr("нет связи")). Повторить можно в «⋯ → Подробности платы».")
                             .font(.caption).foregroundStyle(.orange)
                     }
                     HStack {

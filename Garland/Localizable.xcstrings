@@ -1,0 +1,3759 @@
+{
+  "sourceLanguage": "ru",
+  "strings": {
+    " · без карты": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " · uten kart"
+          }
+        }
+      }
+    },
+    " · достроено %lld": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " · utfylt %lld"
+          }
+        }
+      }
+    },
+    " · достроено %lld (серые)": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " · utfylt %lld (grå)"
+          }
+        }
+      }
+    },
+    " · карта есть": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " · kart finnes"
+          }
+        }
+      }
+    },
+    " · карта ёлки": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " · juletrekart"
+          }
+        }
+      }
+    },
+    " · не найдено %lld": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " · ikke funnet %lld"
+          }
+        }
+      }
+    },
+    " · не поместилось %lld": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " · fikk ikke plass %lld"
+          }
+        }
+      }
+    },
+    " · сомнительных %lld": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " · usikre %lld"
+          }
+        }
+      }
+    },
+    " · сомнительных %lld (оранжевые, в эффектах не участвуют)": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " · usikre %lld (oransje, brukes ikke i effekter)"
+          }
+        }
+      }
+    },
+    "%lld": {},
+    "%lld байт": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld byte"
+          }
+        }
+      }
+    },
+    "%lld из %lld": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld av %lld"
+          }
+        }
+      }
+    },
+    "%lld мин": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld min"
+          }
+        }
+      }
+    },
+    "%lld мин %lld с": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld min %lld s"
+          }
+        }
+      }
+    },
+    "%lld мс": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld ms"
+          }
+        }
+      }
+    },
+    "%lld с": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld s"
+          }
+        }
+      }
+    },
+    "%lld светодиодов · GPIO 18 · RGB": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld lysdioder · GPIO 18 · RGB"
+          }
+        }
+      }
+    },
+    "%lld%%": {},
+    "%lld×%lld · в ячейках %lld": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld×%lld · i ruter %lld"
+          }
+        }
+      }
+    },
+    "0. Graffiti 7C — попиксельный кадр из LED LAMP 4.3.7": {},
+    "0b. Команды, которые LED LAMP шлёт именно DMX-00": {},
+    "1": {},
+    "1. Конфигурация ленты": {},
+    "1. Поставьте телефон неподвижно так, чтобы вся гирлянда была в кадре. Выключите яркий свет.": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1. Sett telefonen helt i ro slik at hele lyslenken er i bildet. Slå av sterkt lys."
+          }
+        }
+      }
+    },
+    "10": {},
+    "100": {},
+    "2. Включите тестовый LED и добейтесь: фон почти чёрный, точка яркая, но не «размазанная».": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2. Slå på test-LED og juster til bakgrunnen er nesten svart og punktet er lyst, men ikke utflytende."
+          }
+        }
+      }
+    },
+    "2. Один светодиод через «защёлку»": {},
+    "200": {},
+    "2D-эффекты WLED": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WLED 2D-effekter"
+          }
+        }
+      }
+    },
+    "3. DIY-палитра: два цвета одновременно?": {},
+    "300": {},
+    "4. Скорость и направление эффекта": {},
+    "5. Обратная связь": {},
+    "HEX, например 7BFF07FF000000FFBF": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HEX, f.eks. 7BFF07FF000000FFBF"
+          }
+        }
+      }
+    },
+    "IP или имя, напр. 192.168.1.50 или wled.local": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IP eller navn, f.eks. 192.168.1.50 eller wled.local"
+          }
+        }
+      }
+    },
+    "LED %lld из %lld · найдено %lld": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LED %lld av %lld · funnet %lld"
+          }
+        }
+      }
+    },
+    "LED №%lld": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LED nr. %lld"
+          }
+        }
+      }
+    },
+    "WLED готов": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WLED klar"
+          }
+        }
+      }
+    },
+    "WLED не в прямом режиме": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WLED er ikke i direktemodus"
+          }
+        }
+      }
+    },
+    "WLED не вернулся в прямой режим": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WLED gikk ikke tilbake til direktemodus"
+          }
+        }
+      }
+    },
+    "WLED не выбран": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WLED ikke valgt"
+          }
+        }
+      }
+    },
+    "WLED не принял файл: %@": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WLED godtok ikke filen: %@"
+          }
+        }
+      }
+    },
+    "WLED отклонил команду": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WLED avviste kommandoen"
+          }
+        }
+      }
+    },
+    "WLED по Wi‑Fi": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WLED via Wi‑Fi"
+          }
+        }
+      }
+    },
+    "«%@» подключена": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«%@» er tilkoblet"
+          }
+        }
+      }
+    },
+    "«%@», %lld светодиодов — уже записано в плате. ": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«%@», %lld lysdioder — allerede lagret i kortet. "
+          }
+        }
+      }
+    },
+    "«Дополнить» повторяет только ненайденные и сомнительные с более длинной выдержкой — телефон не должен был сдвинуться.": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«Utfyll» gjentar bare de som ikke ble funnet og de usikre, med lengre pause — telefonen må ikke ha flyttet seg."
+          }
+        }
+      }
+    },
+    "«Подзона» (центр/лево/право) в LED LAMP показывается только для LEDDMX-00/01 — похоже на выбор части ленты. Проверить: после «лево» + красный с главного экрана красной становится вся лента или только часть? «Пауза» подтверждена 24.10.2026 (01 — замереть, 00 — продолжить) и вынесена на главный экран.": {},
+    "ЁЛКА (4 стороны)": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "JULETRE (4 sider)"
+          }
+        }
+      }
+    },
+    "Ёлка": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Juletre"
+          }
+        }
+      }
+    },
+    "Адрес": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adresse"
+          }
+        }
+      }
+    },
+    "Адрес, длина ленты, загрузка карты, режим адресации — для тех, кому нужно.": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adresse, lenkelengde, opplasting av kart, adresseringsmodus — for dem som trenger det."
+          }
+        }
+      }
+    },
+    "Адресация": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adressering"
+          }
+        }
+      }
+    },
+    "Базовый кадр при погашенной ленте…": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grunnbilde med slukket lenke…"
+          }
+        }
+      }
+    },
+    "Байты уходят в FFE1 как есть. Пробелы игнорируются. Для исследования новых команд (скорость, таймер, микрофон) — меняйте байты здесь и смотрите на гирлянду.": {},
+    "Бегущий огонёк": {
+      "extractionState": "manual",
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Løpelys"
+          }
+        }
+      }
+    },
+    "Бегущий текст": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rulletekst"
+          }
+        }
+      }
+    },
+    "Быстрая проверка": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hurtigtest"
+          }
+        }
+      }
+    },
+    "В WLED сейчас": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I WLED nå"
+          }
+        }
+      }
+    },
+    "В сцены": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Til scener"
+          }
+        }
+      }
+    },
+    "Верните телефон в домашний Wi‑Fi (Настройки → Wi‑Fi → ваша сеть)": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koble telefonen tilbake til hjemme-Wi‑Fi (Innstillinger → Wi‑Fi → ditt nettverk)"
+          }
+        }
+      }
+    },
+    "Вернитесь сюда — дальше всё сделаю сам": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kom tilbake hit — resten ordner jeg selv"
+          }
+        }
+      }
+    },
+    "Вернуть проверенное: 200 px, RGB, белый": {},
+    "Весь проход ≈ %lld с. Не двигайте телефон.": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hele runden ≈ %lld s. Ikke flytt telefonen."
+          }
+        }
+      }
+    },
+    "Вечером включится: %@. Расписание хранится в самой гирлянде, телефон для него не нужен.": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Om kvelden slås på: %@. Tidsplanen lagres i selve lyslenken, telefonen trengs ikke."
+          }
+        }
+      }
+    },
+    "Включать вечером": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slå på om kvelden"
+          }
+        }
+      }
+    },
+    "Включите Bluetooth в Пункте управления или Настройках.": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slå på Bluetooth i Kontrollsenter eller Innstillinger."
+          }
+        }
+      }
+    },
+    "Включите плату гирлянды в розетку": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sett lyslenkens kort i stikkontakten"
+          }
+        }
+      }
+    },
+    "Включить": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slå på"
+          }
+        }
+      }
+    },
+    "Включить  7BFF0403FFFFFFFFBF": {},
+    "Включить синхронизацию времени (NTP)": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slå på tidssynkronisering (NTP)"
+          }
+        }
+      }
+    },
+    "Водопад": {
+      "extractionState": "manual",
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foss"
+          }
+        }
+      }
+    },
+    "Волна": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bølge"
+          }
+        }
+      }
+    },
+    "Волны": {
+      "extractionState": "manual",
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bølger"
+          }
+        }
+      }
+    },
+    "Время включения": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tid for å slå på"
+          }
+        }
+      }
+    },
+    "Время выключения": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tid for å slå av"
+          }
+        }
+      }
+    },
+    "Время контроллера": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrollerens klokke"
+          }
+        }
+      }
+    },
+    "Все 211": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle 211"
+          }
+        }
+      }
+    },
+    "Все по очереди": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle etter tur"
+          }
+        }
+      }
+    },
+    "Все проверены на LEDDMX-00-698A 22.10.2026. Отсюда удобно сверять HEX в журнале.": {},
+    "Встаньте перед ёлкой на 2–3 м так, чтобы она целиком была в кадре, ствол по центру. Телефон неподвижно.": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stå 2–3 m foran juletreet slik at hele treet er i bildet, med stammen i midten. Hold telefonen i ro."
+          }
+        }
+      }
+    },
+    "Второй LED №%lld": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Andre LED nr. %lld"
+          }
+        }
+      }
+    },
+    "Выключать ночью": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slå av om natten"
+          }
+        }
+      }
+    },
+    "Выключить": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slå av"
+          }
+        }
+      }
+    },
+    "Выключить  7BFF0402FFFFFFFFBF": {},
+    "Выключить гирлянду": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slå av lyslenken"
+          }
+        }
+      }
+    },
+    "Галактика": {
+      "extractionState": "manual",
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Galakse"
+          }
+        }
+      }
+    },
+    "Гипотеза: контроллер выводит только первые N пикселей, а WS281x-светодиоды дальше по ленте хранят последнее значение. Шаг B = «N пикселей, цвет» → «N−1 пикселей, чёрный»: если гипотеза верна, останется гореть ровно LED №N. Шаг C делает то же для второго номера, не трогая первый. Критерий успеха: два разных LED горят разными цветами одновременно. Если при N=1 горят 3 или больше LED — это размер группы на одной микросхеме.": {},
+    "Гирлянда": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lyslenke"
+          }
+        }
+      }
+    },
+    "Гирлянда не подключена": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lyslenken er ikke tilkoblet"
+          }
+        }
+      }
+    },
+    "Гирлянды": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lyslenker"
+          }
+        }
+      }
+    },
+    "Гирлянды в сети": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lyslenker i nettverket"
+          }
+        }
+      }
+    },
+    "Главный тест: пиксели 0, 5, 10 тремя цветами": {},
+    "Горит «%@». Гирлянда запомнила выбор.": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«%@» lyser. Lyslenken husker valget."
+          }
+        }
+      }
+    },
+    "Готово": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ferdig"
+          }
+        }
+      }
+    },
+    "Градиент": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gradient"
+          }
+        }
+      }
+    },
+    "ДНК": {
+      "extractionState": "manual",
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DNA"
+          }
+        }
+      }
+    },
+    "Детали": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detaljer"
+          }
+        }
+      }
+    },
+    "Диагностика": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diagnostikk"
+          }
+        }
+      }
+    },
+    "Диагностика BLE": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BLE-diagnostikk"
+          }
+        }
+      }
+    },
+    "Длина волны": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bølgelengde"
+          }
+        }
+      }
+    },
+    "Длина ленты": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lenkelengde"
+          }
+        }
+      }
+    },
+    "Для другой гирлянды: число светодиодов записывается в WLED, карта 2D снимается, контроллер переходит в прямой режим. Карту для новой гирлянды нужно снять заново.": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For en annen lyslenke: antall lysdioder lagres i WLED, 2D-kartet fjernes og kontrolleren går til direktemodus. Kartet for den nye lyslenken må lages på nytt."
+          }
+        }
+      }
+    },
+    "Добавить новую гирлянду": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Legg til ny lyslenke"
+          }
+        }
+      }
+    },
+    "Дождь": {
+      "extractionState": "manual",
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regn"
+          }
+        }
+      }
+    },
+    "Домашняя сеть Wi‑Fi": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hjemmenettverk (Wi‑Fi)"
+          }
+        }
+      }
+    },
+    "Дополнить проблемные": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utfyll de vanskelige"
+          }
+        }
+      }
+    },
+    "Дорисовать ненайденные по соседям": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tegn inn manglende ut fra naboene"
+          }
+        }
+      }
+    },
+    "Дрейф": {
+      "extractionState": "manual",
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drift"
+          }
+        }
+      }
+    },
+    "Другая": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Et annet"
+          }
+        }
+      }
+    },
+    "Другое": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annet"
+          }
+        }
+      }
+    },
+    "Другое: %lld": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annet: %lld"
+          }
+        }
+      }
+    },
+    "Единственный кадр, на который LED LAMP ожидает уведомление. Если RX появится — у контроллера есть канал ответов, и можно искать запрос состояния.": {},
+    "Если камера снимала под углом или карта «вверх ногами» — поверните/отразите; после этого заново загрузите карту в WLED.": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hvis kameraet filmet på skrå eller kartet er opp ned — roter eller speilvend; last deretter kartet opp til WLED på nytt."
+          }
+        }
+      }
+    },
+    "Если после опыта гирлянда ведёт себя странно — сначала эта кнопка, затем выключить и включить питание гирлянды.": {},
+    "Ещё": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mer"
+          }
+        }
+      }
+    },
+    "Жду подключения к плате…": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Venter på tilkobling til kortet…"
+          }
+        }
+      }
+    },
+    "Живые эффекты": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Levende effekter"
+          }
+        }
+      }
+    },
+    "Жизнь": {
+      "extractionState": "manual",
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liv"
+          }
+        }
+      }
+    },
+    "Журнал (%lld)": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Logg (%lld)"
+          }
+        }
+      }
+    },
+    "Забыть": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Glem"
+          }
+        }
+      }
+    },
+    "Забыть сохранённую": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Glem den lagrede"
+          }
+        }
+      }
+    },
+    "Загрузить карту в WLED": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last opp kartet til WLED"
+          }
+        }
+      }
+    },
+    "Закат": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solnedgang"
+          }
+        }
+      }
+    },
+    "Закрыть": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lukk"
+          }
+        }
+      }
+    },
+    "Записать расписание в гирлянду": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lagre tidsplanen i lyslenken"
+          }
+        }
+      }
+    },
+    "Записываю настройки в плату…": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lagrer innstillingene i kortet…"
+          }
+        }
+      }
+    },
+    "Запрос 2A 05 — ждём ответ в FFE1": {},
+    "Изгиб": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Krumning"
+          }
+        }
+      }
+    },
+    "Искать": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Søk"
+          }
+        }
+      }
+    },
+    "Искать в сети": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Søk i nettverket"
+          }
+        }
+      }
+    },
+    "Искать ещё раз": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Søk på nytt"
+          }
+        }
+      }
+    },
+    "Искры": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gnister"
+          }
+        }
+      }
+    },
+    "Источник: LED LAMP 4.3.5 → ChipSelectActivity (LED_UNION/ffe0.ts). Что смотреть: после «Пикселей: 10» + любой цвет — горят ли только первые 10 LED? Если да, остальные либо гаснут, либо сохраняют прошлый цвет — это ключ к следующему опыту. Предположительно настройка сохраняется в контроллере.": {},
+    "Источник: NetConnectBle.setDmx0204Graffiti → 7C <режим> R G B idxHi idxLo FF CF. В LED LAMP он есть только для LEDDMX-02/04/06; принимает ли его прошивка LEDDMX-00 — неизвестно. Если после главного теста горят ровно пиксели 1, 6 и 11 (счёт с нуля) тремя цветами на тёмной ленте — попиксельное управление найдено. Если ничего не изменилось — прошивка кадр игнорирует.": {},
+    "Ищем LEDDMX-00…": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Søker etter LEDDMX-00…"
+          }
+        }
+      }
+    },
+    "Ищу «%@» в сети… до 2 минут": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Søker etter «%@» i nettverket… opptil 2 minutter"
+          }
+        }
+      }
+    },
+    "Ищу гирлянды в сети…": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Søker etter lyslenker i nettverket…"
+          }
+        }
+      }
+    },
+    "Кадров отправлено": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilder sendt"
+          }
+        }
+      }
+    },
+    "Кадры считает телефон и шлёт по Wi‑Fi (DDP, ~30 fps). Работает, пока экран открыт.": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildene beregnes av telefonen og sendes via Wi‑Fi (DDP, ~30 fps). Virker så lenge skjermen er åpen."
+          }
+        }
+      }
+    },
+    "Как в телефоне": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Som på telefonen"
+          }
+        }
+      }
+    },
+    "Камера снимает, где висит каждый светодиод, и объёмные эффекты идут по форме гирлянды. Ёлку снимают с четырёх сторон.": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kameraet registrerer hvor hver lysdiode henger, og romlige effekter følger formen på lyslenken. Juletreet filmes fra fire sider."
+          }
+        }
+      }
+    },
+    "Камин": {
+      "extractionState": "manual",
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peis"
+          }
+        }
+      }
+    },
+    "Канал 11": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kanal 11"
+          }
+        }
+      }
+    },
+    "Капли": {
+      "extractionState": "manual",
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dråper"
+          }
+        }
+      }
+    },
+    "Карта": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kart"
+          }
+        }
+      }
+    },
+    "Карта записана во флеш WLED": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kartet er lagret i WLED"
+          }
+        }
+      }
+    },
+    "Карта записывается во флеш WLED один раз и переживает перезагрузки. После загрузки встроенные 2D-эффекты WLED идут по форме гирлянды сами — приложение можно закрыть. Перевесили гирлянду — новый скан и снова эта кнопка.": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kartet lagres i WLED én gang og overlever omstart. Etter opplasting følger WLEDs innebygde 2D-effekter formen på lyslenken av seg selv — appen kan lukkes. Har du hengt om lyslenken, skann på nytt og trykk denne knappen igjen."
+          }
+        }
+      }
+    },
+    "Карта и эффекты по форме (с телефона)": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kart og effekter etter form (fra telefonen)"
+          }
+        }
+      }
+    },
+    "Карта камерой, 2D-эффекты без телефона, загрузка карты в контроллер": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kart med kamera, 2D-effekter uten telefon, opplasting av kart til kontrolleren"
+          }
+        }
+      }
+    },
+    "Карта светодиодов": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lysdiodekart"
+          }
+        }
+      }
+    },
+    "Карта снята для %lld LED, а лента сейчас %lld — пересканируйте.": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kartet ble laget for %lld LED, men lenken har nå %lld — skann på nytt."
+          }
+        }
+      }
+    },
+    "Карта сохранена в телефоне, но в плату не загрузилась: %@. Повторить можно в «⋯ → Подробности платы».": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kartet er lagret på telefonen, men ble ikke lastet opp til kortet: %@. Prøv igjen under «⋯ → Detaljer og innstillinger for kortet»."
+          }
+        }
+      }
+    },
+    "Карты нет": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingen kart"
+          }
+        }
+      }
+    },
+    "Карты пока нет — сначала сканирование.": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingen kart ennå — skann først."
+          }
+        }
+      }
+    },
+    "Кисть": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pensel"
+          }
+        }
+      }
+    },
+    "Колесо цвета": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fargehjul"
+          }
+        }
+      }
+    },
+    "Кольца": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ringer"
+          }
+        }
+      }
+    },
+    "Команды ещё не отправлялись": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingen kommandoer er sendt ennå"
+          }
+        }
+      }
+    },
+    "Команды протокола": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protokollkommandoer"
+          }
+        }
+      }
+    },
+    "Конструктор": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Effektbygger"
+          }
+        }
+      }
+    },
+    "Конструктор эффектов (с телефона)": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Effektbygger (fra telefonen)"
+          }
+        }
+      }
+    },
+    "Конструктор эффектов, бегущий текст, проверка карты, настройки платы и инструменты разработчика.": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Effektbygger, rulletekst, kontroll av kart, kortinnstillinger og utviklerverktøy."
+          }
+        }
+      }
+    },
+    "Конструктор: %@": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Effektbygger: %@"
+          }
+        }
+      }
+    },
+    "Коснитесь точки — соответствующий светодиод загорится белым.": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trykk på et punkt — den tilhørende lysdioden lyser hvitt."
+          }
+        }
+      }
+    },
+    "Лаборатория пикселей": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Piksellaboratorium"
+          }
+        }
+      }
+    },
+    "Лаборатория пикселей (BLE)": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Piksellaboratorium (BLE)"
+          }
+        }
+      }
+    },
+    "Лава": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lava"
+          }
+        }
+      }
+    },
+    "Леденец": {
+      "extractionState": "manual",
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sukkerstang"
+          }
+        }
+      }
+    },
+    "Лес": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skog"
+          }
+        }
+      }
+    },
+    "Лиссажу": {
+      "extractionState": "manual",
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lissajous"
+          }
+        }
+      }
+    },
+    "Масштаб": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skala"
+          }
+        }
+      }
+    },
+    "Матрица %lld×%lld: текст бежит по горизонтали, высота букв ~8 ячеек. На редкой гирлянде буквы читаются, если сетка не меньше 8 по высоте. Кириллица шрифтом WLED не поддерживается — заменяется латиницей.": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Matrise %lld×%lld: teksten ruller vannrett, bokstavhøyden er ca. 8 ruter. På en glissen lyslenke er bokstavene lesbare hvis rutenettet er minst 8 i høyden. WLED-skriften støtter ikke kyrillisk."
+          }
+        }
+      }
+    },
+    "Мерцание": {
+      "extractionState": "manual",
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Glitring"
+          }
+        }
+      }
+    },
+    "Метеоры": {
+      "extractionState": "manual",
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meteorer"
+          }
+        }
+      }
+    },
+    "Мягкость": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mykhet"
+          }
+        }
+      }
+    },
+    "Нажмите «Искать»": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trykk «Søk»"
+          }
+        }
+      }
+    },
+    "Нажмите «Подготовить», затем режимы по одному. Смотрите только на первые 6 светодиодов и отвечайте на один вопрос: видны ли КРАСНЫЙ и СИНИЙ в один и тот же момент на разных светодиодах? Варианты: «стоят на месте» / «есть, но бегут» / «нет, все 6 всегда одного цвета». Позиция цвета в палитре — не номер светодиода; нас интересует только, раскладывает ли режим палитру по ленте.": {},
+    "Нажмите цвет вверху — эффект перекрасится в него; нажмите эффект ещё раз — вернутся его родные цвета. Объёмные эффекты (водопад, огонь…) пойдут по форме гирлянды после сканирования камерой.": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trykk på en farge øverst — effekten får den fargen; trykk på effekten igjen — de opprinnelige fargene kommer tilbake. Romlige effekter (foss, ild …) følger formen på lyslenken etter skanning med kamera."
+          }
+        }
+      }
+    },
+    "Нажмите — включится сразу, остальное выключится. Этот же выбор гирлянда запустит сама: после включения в розетку и вечером по расписанию. Сцены добавляются на главном экране.": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trykk — det slås på med en gang, og resten slås av. Det samme valget starter lyslenken selv: når den settes i stikkontakten og om kvelden etter tidsplanen. Scener legges til på hovedskjermen."
+          }
+        }
+      }
+    },
+    "Нажмите, чтобы переключиться. Если гирлянда включена, но её нет в списке — подождите 10 секунд или добавьте её заново.": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trykk for å bytte. Hvis lyslenken er på, men ikke står i listen — vent 10 sekunder eller legg den til på nytt."
+          }
+        }
+      }
+    },
+    "Название": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Navn"
+          }
+        }
+      }
+    },
+    "Название эффекта": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Effektnavn"
+          }
+        }
+      }
+    },
+    "Название, например Ёлка": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Navn, f.eks. Juletre"
+          }
+        }
+      }
+    },
+    "Найденные гирлянды": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lyslenker som ble funnet"
+          }
+        }
+      }
+    },
+    "Найдено": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Funnet"
+          }
+        }
+      }
+    },
+    "Найдено %lld из %lld": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Funnet %lld av %lld"
+          }
+        }
+      }
+    },
+    "Направление": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retning"
+          }
+        }
+      }
+    },
+    "Направление: вперёд": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retning: forover"
+          }
+        }
+      }
+    },
+    "Например, бегущие огни": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "F.eks. løpelys"
+          }
+        }
+      }
+    },
+    "Начать сканирование": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start skanning"
+          }
+        }
+      }
+    },
+    "Не найдены: ": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ikke funnet: "
+          }
+        }
+      }
+    },
+    "Не удалось записать": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kunne ikke lagre"
+          }
+        }
+      }
+    },
+    "Не удалось записать в гирлянду": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kunne ikke lagre i lyslenken"
+          }
+        }
+      }
+    },
+    "Некорректный HEX": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ugyldig HEX"
+          }
+        }
+      }
+    },
+    "Нет сцен": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingen scener"
+          }
+        }
+      }
+    },
+    "Ни одна открытая реализация LEDDMX-00 не содержит команды «цвет светодиода №N». Здесь проверяем обходные пути.": {},
+    "Новая гирлянда": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ny lyslenke"
+          }
+        }
+      }
+    },
+    "Нужна загруженная карта (2D-режим): «⋯ → Карта → Загрузить карту в WLED».": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Krever opplastet kart (2D-modus): «⋯ → Kart → Last opp kartet til WLED»."
+          }
+        }
+      }
+    },
+    "Огонь": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ild"
+          }
+        }
+      }
+    },
+    "Океан": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hav"
+          }
+        }
+      }
+    },
+    "Остановить": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stopp"
+          }
+        }
+      }
+    },
+    "Откат": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tilbakestill"
+          }
+        }
+      }
+    },
+    "Отключиться": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koble fra"
+          }
+        }
+      }
+    },
+    "Откройте Настройки → Wi‑Fi и подключитесь к сети **WLED-AP** (пароль `wled1234`)": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Åpne Innstillinger → Wi‑Fi og koble til nettverket **WLED-AP** (passord `wled1234`)"
+          }
+        }
+      }
+    },
+    "Отмена": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avbryt"
+          }
+        }
+      }
+    },
+    "Отмечена самая сильная сеть рядом с гирляндой. Если это не ваша — нажмите «Другая». ": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Det sterkeste nettverket ved lyslenken er valgt. Hvis det ikke er ditt — trykk «Et annet». "
+          }
+        }
+      }
+    },
+    "Отправить": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send"
+          }
+        }
+      }
+    },
+    "Отправить конфигурацию": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send konfigurasjon"
+          }
+        }
+      }
+    },
+    "Отправлено %@ · применение не подтверждается контроллером": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sendt %@ · kontrolleren bekrefter ikke at det ble brukt"
+          }
+        }
+      }
+    },
+    "Отпустите — цвет сохранится в контроллере": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slipp — fargen lagres i kontrolleren"
+          }
+        }
+      }
+    },
+    "Отпустите — эффект перекрасится в этот цвет": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slipp — effekten får denne fargen"
+          }
+        }
+      }
+    },
+    "Очистить": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tøm"
+          }
+        }
+      }
+    },
+    "Очистка в раскладке DMX-02/04  7B0E0000000000FFBF": {},
+    "Ошибка": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feil"
+          }
+        }
+      }
+    },
+    "Палитра": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Palett"
+          }
+        }
+      }
+    },
+    "Пароль можно не набирать: Настройки → Wi‑Fi → ⓘ у своей сети → нажать на пароль → «Скопировать», а здесь вставить.": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du trenger ikke skrive passordet: Innstillinger → Wi‑Fi → ⓘ ved ditt nettverk → trykk på passordet → «Kopier», og lim det inn her."
+          }
+        }
+      }
+    },
+    "Пароль от этой сети": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passord til dette nettverket"
+          }
+        }
+      }
+    },
+    "Пароль уходит только в плату по её собственной сети и в приложении не хранится.": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passordet sendes bare til kortet over kortets eget nettverk og lagres ikke i appen."
+          }
+        }
+      }
+    },
+    "Пауза 06": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause 06"
+          }
+        }
+      }
+    },
+    "Пауза между кадрами": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause mellom bilder"
+          }
+        }
+      }
+    },
+    "Пауза на LED": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause per LED"
+          }
+        }
+      }
+    },
+    "Пауза эффекта": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause effekten"
+          }
+        }
+      }
+    },
+    "Перевожу WLED в прямой режим (снимаю карту, перезагрузка ~15 с)…": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Setter WLED i direktemodus (fjerner kartet, omstart ~15 s)…"
+          }
+        }
+      }
+    },
+    "Перед проверкой закройте LED LAMP и отключитесь в nRF Connect — контроллер держит одно соединение.": {},
+    "Переименовать": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gi nytt navn"
+          }
+        }
+      }
+    },
+    "Перейдите на четверть круга ВПРАВО (если смотреть на ёлку), то же расстояние и высота, ствол снова по центру кадра.": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gå en kvart runde til HØYRE (sett mot treet), samme avstand og høyde, stammen i midten av bildet igjen."
+          }
+        }
+      }
+    },
+    "Перелив": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fargeskift"
+          }
+        }
+      }
+    },
+    "Перенастраиваю ленту (~20 с)…": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stiller om lenken (~20 s)…"
+          }
+        }
+      }
+    },
+    "Переоткрыть канал кадров (DDP)": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Åpne bildekanalen på nytt (DDP)"
+          }
+        }
+      }
+    },
+    "Переподключить сохранённую": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koble til den lagrede på nytt"
+          }
+        }
+      }
+    },
+    "Переснять эту сторону": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ta denne siden på nytt"
+          }
+        }
+      }
+    },
+    "Пикселей: %lld": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Piksler: %lld"
+          }
+        }
+      }
+    },
+    "Пиксель №%lld (с нуля)": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Piksel nr. %lld (fra null)"
+          }
+        }
+      }
+    },
+    "Плазма": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plasma"
+          }
+        }
+      }
+    },
+    "Плата ищет сети…": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kortet søker etter nettverk…"
+          }
+        }
+      }
+    },
+    "Плата не появилась в домашней сети за 2 минуты. Чаще всего — неверный пароль. Включите плату заново: если снова видна WLED-AP, повторите мастер.": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kortet dukket ikke opp i hjemmenettverket innen 2 minutter. Oftest er passordet feil. Slå kortet av og på: hvis WLED-AP vises igjen, kjør veiviseren på nytt."
+          }
+        }
+      }
+    },
+    "Плата не приняла настройки. Проверьте, что телефон всё ещё подключён к WLED-AP, и попробуйте снова.": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kortet godtok ikke innstillingene. Sjekk at telefonen fortsatt er koblet til WLED-AP, og prøv igjen."
+          }
+        }
+      }
+    },
+    "Плата перезагружается и входит в сеть «%@»": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kortet starter på nytt og kobler seg til nettverket «%@»"
+          }
+        }
+      }
+    },
+    "Плоская (окно, стена)": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flat (vindu, vegg)"
+          }
+        }
+      }
+    },
+    "Плоская стена": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flat vegg"
+          }
+        }
+      }
+    },
+    "Плотность": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tetthet"
+          }
+        }
+      }
+    },
+    "По часам": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etter klokken"
+          }
+        }
+      }
+    },
+    "Подготовить: 6 px, палитра красный·синий, скорость 0": {},
+    "Поделиться журналом": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Del loggen"
+          }
+        }
+      }
+    },
+    "Подзона 14": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Undersone 14"
+          }
+        }
+      }
+    },
+    "Подключение к WLED…": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kobler til WLED…"
+          }
+        }
+      }
+    },
+    "Подключить": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koble til"
+          }
+        }
+      }
+    },
+    "Подключить или выбрать гирлянду": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koble til eller velg lyslenke"
+          }
+        }
+      }
+    },
+    "Подробности и настройки платы": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detaljer og innstillinger for kortet"
+          }
+        }
+      }
+    },
+    "Подсвечен LED №%lld": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LED nr. %lld lyser"
+          }
+        }
+      }
+    },
+    "Поиск WLED в сети…": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Søker etter WLED i nettverket…"
+          }
+        }
+      }
+    },
+    "Поиск идёт по Bonjour (_wled._tcp). iOS спросит разрешение на локальную сеть — без него ни поиск, ни DDP не работают.": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Søket bruker Bonjour (_wled._tcp). iOS ber om tilgang til lokalt nettverk — uten den virker verken søk eller DDP."
+          }
+        }
+      }
+    },
+    "Показать на гирлянде": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vis på lyslenken"
+          }
+        }
+      }
+    },
+    "Полосы": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Striper"
+          }
+        }
+      }
+    },
+    "Попробовать снова": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prøv igjen"
+          }
+        }
+      }
+    },
+    "Порядок каналов": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kanalrekkefølge"
+          }
+        }
+      }
+    },
+    "Последние кадры": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siste bilder"
+          }
+        }
+      }
+    },
+    "Последний RX": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siste RX"
+          }
+        }
+      }
+    },
+    "Приблизительно: %lld LED поставлены между найденными соседями по проводу. Подходит для кучно висящей гирлянды — тёмных дыр не будет, но точность у этих точек условная.": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Omtrentlig: %lld LED er plassert mellom funne naboer langs ledningen. Passer for en lyslenke som henger tett — det blir ingen mørke hull, men disse punktene er unøyaktige."
+          }
+        }
+      }
+    },
+    "Применить": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bruk"
+          }
+        }
+      }
+    },
+    "Проверка": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontroll"
+          }
+        }
+      }
+    },
+    "Проверка карты и рисование": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontroll av kart og tegning"
+          }
+        }
+      }
+    },
+    "Продолжить эффект": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fortsett effekten"
+          }
+        }
+      }
+    },
+    "Произвольная команда": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Egen kommando"
+          }
+        }
+      }
+    },
+    "Прочитать FFE1": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les FFE1"
+          }
+        }
+      }
+    },
+    "Пуск": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start"
+          }
+        }
+      }
+    },
+    "Пусто": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tomt"
+          }
+        }
+      }
+    },
+    "РЕЖИМ: ЁЛКА": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MODUS: JULETRE"
+          }
+        }
+      }
+    },
+    "РЕЖИМ: ПЛОСКАЯ": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MODUS: FLAT"
+          }
+        }
+      }
+    },
+    "Работают в самом контроллере, пока он включён в розетку. Полный список — в веб-интерфейсе WLED.": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kjører i selve kontrolleren så lenge den står i stikkontakten. Hele listen finnes i WLEDs nettgrensesnitt."
+          }
+        }
+      }
+    },
+    "Радуга": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regnbue"
+          }
+        }
+      }
+    },
+    "Радужные полосы": {
+      "extractionState": "manual",
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regnbuestriper"
+          }
+        }
+      }
+    },
+    "Размер кисти": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Penselstørrelse"
+          }
+        }
+      }
+    },
+    "Разработчик": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utvikler"
+          }
+        }
+      }
+    },
+    "Разрешите доступ к Bluetooth: Настройки → Гирлянда → Bluetooth.": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gi tilgang til Bluetooth: Innstillinger → Lyslenke → Bluetooth."
+          }
+        }
+      }
+    },
+    "Раскладка": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oppsett"
+          }
+        }
+      }
+    },
+    "Расписание": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidsplan"
+          }
+        }
+      }
+    },
+    "Расписание записано в гирлянду": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidsplanen er lagret i lyslenken"
+          }
+        }
+      }
+    },
+    "Расширенные": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avansert"
+          }
+        }
+      }
+    },
+    "Расширенные функции": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avanserte funksjoner"
+          }
+        }
+      }
+    },
+    "Режим": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modus"
+          }
+        }
+      }
+    },
+    "Режим %lld": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modus %lld"
+          }
+        }
+      }
+    },
+    "Рисование": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tegning"
+          }
+        }
+      }
+    },
+    "Рисуйте пальцем по карте. Светодиоды в радиусе кисти получают цвет.": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tegn med fingeren på kartet. Lysdiodene innenfor penselen får fargen."
+          }
+        }
+      }
+    },
+    "Ровный свет": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jevnt lys"
+          }
+        }
+      }
+    },
+    "С одного ракурса видна только обращённая к камере половина — это нормально.": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fra én vinkel ses bare halvdelen som vender mot kameraet — det er normalt."
+          }
+        }
+      }
+    },
+    "Сброс": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nullstill"
+          }
+        }
+      }
+    },
+    "Свернуть": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skjul"
+          }
+        }
+      }
+    },
+    "Светодиодов": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lysdioder"
+          }
+        }
+      }
+    },
+    "Светодиодов в WLED": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lysdioder i WLED"
+          }
+        }
+      }
+    },
+    "Свечи": {
+      "extractionState": "manual",
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stearinlys"
+          }
+        }
+      }
+    },
+    "Своя": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Egen"
+          }
+        }
+      }
+    },
+    "Своё число: %lld": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eget antall: %lld"
+          }
+        }
+      }
+    },
+    "Северное сияние": {
+      "extractionState": "manual",
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nordlys"
+          }
+        }
+      }
+    },
+    "Сейчас активна карта 2D: номера пикселей идут через сетку, поэтому «Тест 1·6·11» зажжёт другие светодиоды, а не попавшие в карту останутся тёмными. Для проверки по номерам снимите карту.": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2D-kartet er aktivt nå: pikselnumrene går gjennom rutenettet, så «Test 1·6·11» tenner andre lysdioder, og de som ikke er med i kartet forblir mørke. Fjern kartet for å teste etter nummer."
+          }
+        }
+      }
+    },
+    "Сейчас: %lld LED": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nå: %lld LED"
+          }
+        }
+      }
+    },
+    "Сетка": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rutenett"
+          }
+        }
+      }
+    },
+    "Сеть WLED-AP появляется через полминуты после включения. Если её нет — плата уже подключена к Wi‑Fi: закройте мастер и найдите её в списке гирлянд.": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nettverket WLED-AP dukker opp et halvt minutt etter at kortet er slått på. Hvis det ikke finnes, er kortet allerede koblet til Wi‑Fi: lukk veiviseren og finn det i listen over lyslenker."
+          }
+        }
+      }
+    },
+    "Сеть не выбрана": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nettverk ikke valgt"
+          }
+        }
+      }
+    },
+    "Сияние": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Glød"
+          }
+        }
+      }
+    },
+    "Сканирование строит карту расположения светодиодов и сразу записывает её в гирлянду — после этого объёмные эффекты идут по её форме. Повторять только когда гирлянду перевесили.": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skanningen lager et kart over hvor lysdiodene henger og lagrer det straks i lyslenken — deretter følger romlige effekter formen. Gjenta bare når lyslenken er hengt om."
+          }
+        }
+      }
+    },
+    "Сканировать заново": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skann på nytt"
+          }
+        }
+      }
+    },
+    "Сканировать камерой": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skann med kamera"
+          }
+        }
+      }
+    },
+    "Сканировать ёлку (с 4 сторон)": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skann juletre (fra 4 sider)"
+          }
+        }
+      }
+    },
+    "Сканировать: окно или стена": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skann: vindu eller vegg"
+          }
+        }
+      }
+    },
+    "Скорость": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hastighet"
+          }
+        }
+      }
+    },
+    "Скорость 0": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hastighet 0"
+          }
+        }
+      }
+    },
+    "Скорость 100": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hastighet 100"
+          }
+        }
+      }
+    },
+    "Скрыть": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skjul"
+          }
+        }
+      }
+    },
+    "Смена каждые %@": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bytter med %@ mellomrom"
+          }
+        }
+      }
+    },
+    "Сначала включите любой встроенный эффект на главном экране, затем двигайте ползунок. Если скорость подтвердится — перенесём её в раздел эффектов.": {},
+    "Сначала сканирование камерой": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skann med kamera først"
+          }
+        }
+      }
+    },
+    "Снегопад": {
+      "extractionState": "manual",
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snøfall"
+          }
+        }
+      }
+    },
+    "Снежинки": {
+      "extractionState": "manual",
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snøfnugg"
+          }
+        }
+      }
+    },
+    "Снята": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laget"
+          }
+        }
+      }
+    },
+    "Снять карту (прямой режим, ~15 с)": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fjern kartet (direktemodus, ~15 s)"
+          }
+        }
+      }
+    },
+    "Собрать ёлку из %lld сторон": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sett sammen juletreet av %lld sider"
+          }
+        }
+      }
+    },
+    "Собрать ёлку из одной стороны": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sett sammen juletreet av én side"
+          }
+        }
+      }
+    },
+    "Соединение": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tilkobling"
+          }
+        }
+      }
+    },
+    "Солнце": {
+      "extractionState": "manual",
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sol"
+          }
+        }
+      }
+    },
+    "Состояние": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tilstand"
+          }
+        }
+      }
+    },
+    "Сохранить": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lagre"
+          }
+        }
+      }
+    },
+    "Сохранить в сцены": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lagre som scene"
+          }
+        }
+      }
+    },
+    "Сохранить и применить": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lagre og bruk"
+          }
+        }
+      }
+    },
+    "Сохранить сторону и собрать": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lagre siden og sett sammen"
+          }
+        }
+      }
+    },
+    "Сохранить сторону → следующая": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lagre siden → neste"
+          }
+        }
+      }
+    },
+    "Сохранить сцену": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lagre scene"
+          }
+        }
+      }
+    },
+    "Сохранить текущую": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lagre gjeldende"
+          }
+        }
+      }
+    },
+    "Сохраняется идентификатор CBPeripheral этого iPhone, не MAC-адрес.": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Det er CBPeripheral-identifikatoren for denne iPhonen som lagres, ikke MAC-adressen."
+          }
+        }
+      }
+    },
+    "Спираль": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spiral"
+          }
+        }
+      }
+    },
+    "Сплошной цвет и три отдельных пикселя через JSON API — то, что уже подтверждено на гирлянде.": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ensfarget lys og tre enkeltpiksler via JSON API — det som allerede er bekreftet på lyslenken."
+          }
+        }
+      }
+    },
+    "Старый Bluetooth-контроллер": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gammel Bluetooth-kontroller"
+          }
+        }
+      }
+    },
+    "Стоп": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stopp"
+          }
+        }
+      }
+    },
+    "Сторона %lld из 4 · камера на %lld°": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Side %lld av 4 · kamera på %lld°"
+          }
+        }
+      }
+    },
+    "Сторона %lld: найдено %lld из %lld": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Side %lld: funnet %lld av %lld"
+          }
+        }
+      }
+    },
+    "Сцены": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scener"
+          }
+        }
+      }
+    },
+    "Сцены сменяются по очереди, каждые %@. Гирлянда запомнила выбор.": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scenene bytter etter tur med %@ mellomrom. Lyslenken husker valget."
+          }
+        }
+      }
+    },
+    "Считается телефоном и идёт по карте (или вдоль провода, если карты нет). Работает, пока приложение открыто; «Сохранить в сцены» — чтобы запускать одной кнопкой с главного экрана.": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beregnes av telefonen og følger kartet (eller ledningen hvis det ikke finnes kart). Virker så lenge appen er åpen; «Lagre som scene» gjør at den kan startes med én knapp fra hovedskjermen."
+          }
+        }
+      }
+    },
+    "Считаются телефоном и работают, пока приложение открыто. Для автономной работы используйте эффекты контроллера ниже.": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beregnes av telefonen og virker så lenge appen er åpen. Bruk kontrollerens effekter nedenfor for drift uten telefon."
+          }
+        }
+      }
+    },
+    "Таймеры работают по часам контроллера; он берёт время из интернета (NTP).": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidsurene følger kontrollerens klokke; den henter tiden fra internett (NTP)."
+          }
+        }
+      }
+    },
+    "Текст": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tekst"
+          }
+        }
+      }
+    },
+    "Текст (латиница, цифры)": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tekst (latinske bokstaver, tall)"
+          }
+        }
+      }
+    },
+    "Тест": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test"
+          }
+        }
+      }
+    },
+    "Тест 1·6·11": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test 1·6·11"
+          }
+        }
+      }
+    },
+    "Тестовый LED №%lld": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test-LED nr. %lld"
+          }
+        }
+      }
+    },
+    "Только проверенная команда цвета": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bare den bekreftede fargekommandoen"
+          }
+        }
+      }
+    },
+    "Тёплый вечер": {
+      "extractionState": "manual",
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lun kveld"
+          }
+        }
+      }
+    },
+    "Тёплый перелив с искрами": {
+      "extractionState": "manual",
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varmt fargeskift med gnister"
+          }
+        }
+      }
+    },
+    "Удалить": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slett"
+          }
+        }
+      }
+    },
+    "Удалить карту": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slett kartet"
+          }
+        }
+      }
+    },
+    "Устройства": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enheter"
+          }
+        }
+      }
+    },
+    "Устройство": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enhet"
+          }
+        }
+      }
+    },
+    "Фейерверк": {
+      "extractionState": "manual",
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fyrverkeri"
+          }
+        }
+      }
+    },
+    "Форма": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Form"
+          }
+        }
+      }
+    },
+    "Форма гирлянды": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lyslenkens form"
+          }
+        }
+      }
+    },
+    "Цвет": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Farge"
+          }
+        }
+      }
+    },
+    "Цвет A": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Farge A"
+          }
+        }
+      }
+    },
+    "Цвет B": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Farge B"
+          }
+        }
+      }
+    },
+    "Цвета": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Farger"
+          }
+        }
+      }
+    },
+    "Что показывать": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hva som skal vises"
+          }
+        }
+      }
+    },
+    "Чёрная дыра": {
+      "extractionState": "manual",
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Svart hull"
+          }
+        }
+      }
+    },
+    "Шаг A: погасить всё (200 px, чёрный)": {},
+    "Шаг B: зажечь только LED №%lld": {},
+    "Шаг C: добавить LED №%lld другим цветом": {},
+    "Шум 2D": {
+      "extractionState": "manual",
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2D-støy"
+          }
+        }
+      }
+    },
+    "Экран не погаснет, пока эффект работает. Сворачивание приложения остановит его.": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skjermen slukkes ikke mens effekten kjører. Effekten stopper hvis appen legges i bakgrunnen."
+          }
+        }
+      }
+    },
+    "Экраны первого этапа: родная плата LEDDMX-00 по Bluetooth. Для гирлянды на ESP32 не нужны.": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skjermer fra første fase: det originale LEDDMX-00-kortet via Bluetooth. Trengs ikke for lyslenker med ESP32."
+          }
+        }
+      }
+    },
+    "Экспозиция": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eksponering"
+          }
+        }
+      }
+    },
+    "Эффект №%lld": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Effekt nr. %lld"
+          }
+        }
+      }
+    },
+    "Эффект №%lld. Пустое название сбросит подпись.": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Effekt nr. %lld. Tomt navn fjerner teksten."
+          }
+        }
+      }
+    },
+    "Эффекты": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Effekter"
+          }
+        }
+      }
+    },
+    "Эффекты WLED": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WLED-effekter"
+          }
+        }
+      }
+    },
+    "Эффекты без телефона": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Effekter uten telefon"
+          }
+        }
+      }
+    },
+    "Эффекты контроллера": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrollerens effekter"
+          }
+        }
+      }
+    },
+    "Язык": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Språk"
+          }
+        }
+      }
+    },
+    "Яркость": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lysstyrke"
+          }
+        }
+      }
+    },
+    "Яркость %lld%%": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lysstyrke %lld%%"
+          }
+        }
+      }
+    },
+    "все сцены по очереди": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "alle scener etter tur"
+          }
+        }
+      }
+    },
+    "достроено между соседями: %lld · сомнительных: %lld · не найдено: %lld · проходов: %lld": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "utfylt mellom naboer: %lld · usikre: %lld · ikke funnet: %lld · runder: %lld"
+          }
+        }
+      }
+    },
+    "ищу в сети…": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "søker i nettverket…"
+          }
+        }
+      }
+    },
+    "камера недоступна": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kameraet er ikke tilgjengelig"
+          }
+        }
+      }
+    },
+    "карта 2D %lld×%lld": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2D-kart %lld×%lld"
+          }
+        }
+      }
+    },
+    "лево": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "venstre"
+          }
+        }
+      }
+    },
+    "матрица %lld×%lld": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "matrise %lld×%lld"
+          }
+        }
+      }
+    },
+    "нажмите, чтобы выбрать или добавить": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "trykk for å velge eller legge til"
+          }
+        }
+      }
+    },
+    "назад": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bakover"
+          }
+        }
+      }
+    },
+    "неизвестно": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ukjent"
+          }
+        }
+      }
+    },
+    "нет доступа к камере": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ingen tilgang til kameraet"
+          }
+        }
+      }
+    },
+    "нет кадров с камеры": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ingen bilder fra kameraet"
+          }
+        }
+      }
+    },
+    "нет связи": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ingen forbindelse"
+          }
+        }
+      }
+    },
+    "онлайн · %lld светодиодов": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tilkoblet · %lld lysdioder"
+          }
+        }
+      }
+    },
+    "пик %.0f · шум %.1f · уверенность %.1f · второй пик %.0f%%": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "topp %.0f · støy %.1f · sikkerhet %.1f · andre topp %.0f%%"
+          }
+        }
+      }
+    },
+    "плату": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kortet"
+          }
+        }
+      }
+    },
+    "по Bonjour не найден — введите IP вручную": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ikke funnet via Bonjour — skriv inn IP manuelt"
+          }
+        }
+      }
+    },
+    "подключена": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tilkoblet"
+          }
+        }
+      }
+    },
+    "поиск: %@": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "søk: %@"
+          }
+        }
+      }
+    },
+    "право": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "høyre"
+          }
+        }
+      }
+    },
+    "превью…": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "forhåndsvisning…"
+          }
+        }
+      }
+    },
+    "прямой (1:1)": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "direkte (1:1)"
+          }
+        }
+      }
+    },
+    "снято · переснять": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "skannet · skann på nytt"
+          }
+        }
+      }
+    },
+    "снять камерой": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "skann med kamera"
+          }
+        }
+      }
+    },
+    "то, что горело перед выключением": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "det som lyste før den ble slått av"
+          }
+        }
+      }
+    },
+    "центр": {
+      "localizations": {
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "midten"
+          }
+        }
+      }
+    },
+    "⏸": {},
+    "▶": {}
+  },
+  "version": "1.0"
+}

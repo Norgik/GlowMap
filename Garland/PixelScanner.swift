@@ -262,7 +262,7 @@ final class PixelScanner: NSObject {
         guard !session.isRunning else { return }
         Task {
             let granted = await AVCaptureDevice.requestAccess(for: .video)
-            guard granted else { state = .failed("нет доступа к камере"); return }
+            guard granted else { state = .failed(tr("нет доступа к камере")); return }
             configureSession()
         }
     }
@@ -278,7 +278,7 @@ final class PixelScanner: NSObject {
         guard let cam = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back),
               let input = try? AVCaptureDeviceInput(device: cam), session.canAddInput(input) else {
             session.commitConfiguration()
-            state = .failed("камера недоступна")
+            state = .failed(tr("камера недоступна"))
             return
         }
         session.addInput(input)
@@ -400,7 +400,7 @@ final class PixelScanner: NSObject {
         state = .baseline
         wled.sendFrame(off)
         guard let b1 = await grabFrame(after: now()), let b2 = await grabFrame(after: now()) else {
-            state = .failed("нет кадров с камеры"); lockCamera(false); return false
+            state = .failed(tr("нет кадров с камеры")); lockCamera(false); return false
         }
         baseline = average(b1, b2)
         return true

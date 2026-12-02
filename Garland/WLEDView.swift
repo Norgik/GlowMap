@@ -153,9 +153,9 @@ struct WLEDView: View {
                             Label("Карта и эффекты по форме (с телефона)", systemImage: "map")
                         }
                         .disabled(!wled.isReady)
-                        row("Найдено", "\(m.foundCount) из \(m.ledCount)" +
-                            (m.estimatedCount > 0 ? " · достроено \(m.estimatedCount)" : "") +
-                            (m.ambiguousCount > 0 ? " · сомнительных \(m.ambiguousCount)" : ""))
+                        row("Найдено", tr("\(m.foundCount) из \(m.ledCount)") +
+                            (m.estimatedCount > 0 ? tr(" · достроено \(m.estimatedCount)") : "") +
+                            (m.ambiguousCount > 0 ? tr(" · сомнительных \(m.ambiguousCount)") : ""))
                         row("Снята", m.createdAt.formatted(date: .abbreviated, time: .shortened))
                         Button("Удалить карту", role: .destructive) { mapStore.clear() }
                     } else {
@@ -183,9 +183,9 @@ struct WLEDView: View {
                             }
                         }
                         .disabled(!wled.isReady || uploading)
-                        row("Сетка", "\(grid.width)×\(grid.height) · в ячейках \(grid.placed)" + (grid.collisions > 0 ? " · не поместилось \(grid.collisions)" : ""))
-                        if let mx = wled.matrix { row("В WLED сейчас", "матрица \(mx.w)×\(mx.h)") }
-                        if let ok = uploadOK { Text(ok ? "Карта записана во флеш WLED" : (wled.lastError ?? "Ошибка")).font(.caption).foregroundStyle(ok ? .green : .red) }
+                        row("Сетка", tr("\(grid.width)×\(grid.height) · в ячейках \(grid.placed)") + (grid.collisions > 0 ? tr(" · не поместилось \(grid.collisions)") : ""))
+                        if let mx = wled.matrix { row("В WLED сейчас", tr("матрица \(mx.w)×\(mx.h)")) }
+                        if let ok = uploadOK { Text(ok ? tr("Карта записана во флеш WLED") : (wled.lastError ?? tr("Ошибка"))).font(.caption).foregroundStyle(ok ? .green : .red) }
                     } header: { Text("Эффекты без телефона") } footer: {
                         Text("Карта записывается во флеш WLED один раз и переживает перезагрузки. После загрузки встроенные 2D-эффекты WLED идут по форме гирлянды сами — приложение можно закрыть. Перевесили гирлянду — новый скан и снова эта кнопка.")
                     }
@@ -197,7 +197,7 @@ struct WLEDView: View {
                                     activeFx = fx.id
                                     Task { await wled.setEffect(fx.id, speed: Int(fxSpeed), intensity: Int(fxIntensity), palette: fxPalette, brightness: Int(fxBrightness)) }
                                 } label: {
-                                    Text(fx.title).font(.subheadline)
+                                    Text(trKey(fx.title)).font(.subheadline)
                                         .frame(maxWidth: .infinity, minHeight: 40)
                                         .background(activeFx == fx.id ? AnyShapeStyle(.tint.opacity(0.35)) : AnyShapeStyle(.white.opacity(0.08)),
                                                     in: RoundedRectangle(cornerRadius: 10))
@@ -234,7 +234,7 @@ struct WLEDView: View {
         }
     }
 
-    private func row(_ t: String, _ v: String) -> some View {
+    private func row(_ t: LocalizedStringKey, _ v: String) -> some View {
         HStack { Text(t); Spacer(); Text(v).foregroundStyle(.secondary).multilineTextAlignment(.trailing) }
     }
 }

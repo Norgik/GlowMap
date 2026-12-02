@@ -137,7 +137,7 @@ struct AddBoardView: View {
                 } else {
                     HStack {
                         Image(systemName: "wifi").foregroundStyle(.tint)
-                        Text(ssid.isEmpty ? "Сеть не выбрана" : ssid).font(.body.weight(.semibold))
+                        Text(ssid.isEmpty ? tr("Сеть не выбрана") : ssid).font(.body.weight(.semibold))
                         Spacer()
                         Button(showAllNetworks ? "Скрыть" : "Другая") { showAllNetworks.toggle() }
                             .buttonStyle(.borderless)
@@ -164,8 +164,8 @@ struct AddBoardView: View {
                     .submitLabel(.go)
                     .onSubmit { if canProvision { Task { await provision() } } }
             } header: { Text("Домашняя сеть Wi‑Fi") } footer: {
-                Text((pickedByApp ? "Отмечена самая сильная сеть рядом с гирляндой. Если это не ваша — нажмите «Другая». " : "")
-                     + "Пароль можно не набирать: Настройки → Wi‑Fi → ⓘ у своей сети → нажать на пароль → «Скопировать», а здесь вставить.")
+                Text((pickedByApp ? tr("Отмечена самая сильная сеть рядом с гирляндой. Если это не ваша — нажмите «Другая». ") : "")
+                     + tr("Пароль можно не набирать: Настройки → Wi‑Fi → ⓘ у своей сети → нажать на пароль → «Скопировать», а здесь вставить."))
             }
             if !boardPreconfigured {
                 Section("Гирлянда") {
@@ -184,8 +184,8 @@ struct AddBoardView: View {
                 .buttonStyle(.borderedProminent)
                 .disabled(!canProvision)
             } footer: {
-                Text((boardPreconfigured ? "«\(name)», \(ledCount == -1 ? customCount : ledCount) светодиодов — уже записано в плате. " : "")
-                     + "Пароль уходит только в плату по её собственной сети и в приложении не хранится.")
+                Text((boardPreconfigured ? tr("«\(name)», \(ledCount == -1 ? customCount : ledCount) светодиодов — уже записано в плате. ") : "")
+                     + tr("Пароль уходит только в плату по её собственной сети и в приложении не хранится."))
             }
         }
     }
@@ -196,7 +196,7 @@ struct AddBoardView: View {
         VStack(alignment: .leading, spacing: 18) {
             stepRow(1, "Плата перезагружается и входит в сеть «\(ssid)»", done: false)
             stepRow(2, "Верните телефон в домашний Wi‑Fi (Настройки → Wi‑Fi → ваша сеть)", done: false)
-            HStack { ProgressView(); Text("Ищу «\(name.isEmpty ? (ap?.mdns ?? "плату") : name)» в сети… до 2 минут").foregroundStyle(.secondary) }
+            HStack { ProgressView(); Text("Ищу «\(name.isEmpty ? (ap?.mdns ?? tr("плату")) : name)» в сети… до 2 минут").foregroundStyle(.secondary) }
             Spacer()
         }
         .padding(20)
@@ -205,7 +205,7 @@ struct AddBoardView: View {
     private var doneView: some View {
         VStack(spacing: 16) {
             Image(systemName: "checkmark.seal.fill").font(.system(size: 56)).foregroundStyle(.green)
-            Text("«\(name.isEmpty ? (ap?.mdns ?? "Гирлянда") : name)» подключена").font(.title3.bold())
+            Text("«\(name.isEmpty ? (ap?.mdns ?? tr("Гирлянда")) : name)» подключена").font(.title3.bold())
             Text("\(ledCount == -1 ? customCount : ledCount) светодиодов · GPIO 18 · RGB").foregroundStyle(.secondary)
             Button("Готово") { dismiss() }.buttonStyle(.borderedProminent)
         }
@@ -221,14 +221,14 @@ struct AddBoardView: View {
         .padding()
     }
 
-    private func centered(_ text: String, spinner: Bool) -> some View {
+    private func centered(_ text: LocalizedStringKey, spinner: Bool) -> some View {
         VStack(spacing: 12) { if spinner { ProgressView() }; Text(text) }.frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
-    private func stepRow(_ n: Int, _ text: String, done: Bool) -> some View {
+    private func stepRow(_ n: Int, _ text: LocalizedStringKey, done: Bool) -> some View {
         HStack(alignment: .top, spacing: 12) {
             Image(systemName: done ? "checkmark.circle.fill" : "\(n).circle").font(.title3).foregroundStyle(done ? .green : .secondary)
-            Text(LocalizedStringKey(text))
+            Text(text)
         }
     }
 
@@ -268,9 +268,9 @@ struct AddBoardView: View {
     private func provision() async {
         step = .provisioning
         let count = ledCount == -1 ? customCount : ledCount
-        let finalName = name.trimmingCharacters(in: .whitespaces).isEmpty ? "Гирлянда" : name.trimmingCharacters(in: .whitespaces)
+        let finalName = name.trimmingCharacters(in: .whitespaces).isEmpty ? tr("Гирлянда") : name.trimmingCharacters(in: .whitespaces)
         guard await WLEDClient.apProvision(ssid: ssid, password: password, name: finalName, ledCount: count) else {
-            step = .failed("Плата не приняла настройки. Проверьте, что телефон всё ещё подключён к WLED-AP, и попробуйте снова.")
+            step = .failed(tr("Плата не приняла настройки. Проверьте, что телефон всё ещё подключён к WLED-AP, и попробуйте снова."))
             return
         }
         password = ""
@@ -292,7 +292,7 @@ struct AddBoardView: View {
                 }
                 try? await Task.sleep(for: .seconds(4))
             }
-            step = .failed("Плата не появилась в домашней сети за 2 минуты. Чаще всего — неверный пароль. Включите плату заново: если снова видна WLED-AP, повторите мастер.")
+            step = .failed(tr("Плата не появилась в домашней сети за 2 минуты. Чаще всего — неверный пароль. Включите плату заново: если снова видна WLED-AP, повторите мастер."))
         }
     }
 

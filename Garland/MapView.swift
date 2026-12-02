@@ -63,7 +63,7 @@ struct MapView: View {
                 VStack(alignment: .leading, spacing: 12) {
                     switch mode {
                     case .verify:
-                        Text(tappedIndex.map { "Подсвечен LED №\($0 + 1)" } ?? "Коснитесь точки — соответствующий светодиод загорится белым.")
+                        Text(tappedIndex.map { tr("Подсвечен LED №\($0 + 1)") } ?? tr("Коснитесь точки — соответствующий светодиод загорится белым."))
                             .font(.footnote)
                         Toggle("Дорисовать ненайденные по соседям", isOn: $fillUnmapped)
                             .font(.footnote)
@@ -80,10 +80,10 @@ struct MapView: View {
                         }
                         Text("Если камера снимала под углом или карта «вверх ногами» — поверните/отразите; после этого заново загрузите карту в WLED.")
                             .font(.caption2).foregroundStyle(.tertiary)
-                        Text("Найдено \(map.foundCount) из \(map.ledCount)" +
-                             (map.estimatedCount > 0 ? " · достроено \(map.estimatedCount) (серые)" : "") +
-                             (map.ambiguousCount > 0 ? " · сомнительных \(map.ambiguousCount) (оранжевые, в эффектах не участвуют)" : "") +
-                             (map.missingIndices.isEmpty ? "" : " · не найдено \(map.missingIndices.count)"))
+                        Text(tr("Найдено \(map.foundCount) из \(map.ledCount)") +
+                             (map.estimatedCount > 0 ? tr(" · достроено \(map.estimatedCount) (серые)") : "") +
+                             (map.ambiguousCount > 0 ? tr(" · сомнительных \(map.ambiguousCount) (оранжевые, в эффектах не участвуют)") : "") +
+                             (map.missingIndices.isEmpty ? "" : tr(" · не найдено \(map.missingIndices.count)")))
                             .font(.caption).foregroundStyle(.secondary)
                     case .gradient, .wave:
                         colorRow("Цвет A", $engine.colorA)
@@ -153,7 +153,7 @@ struct MapView: View {
         .buttonStyle(.bordered)
     }
 
-    private func colorRow(_ title: String, _ binding: Binding<RGB>) -> some View {
+    private func colorRow(_ title: LocalizedStringKey, _ binding: Binding<RGB>) -> some View {
         HStack {
             Text(title).font(.footnote)
             Spacer()
@@ -168,7 +168,7 @@ struct MapView: View {
         }
     }
 
-    private func slider(_ title: String, _ value: Binding<Double>, _ range: ClosedRange<Double>,
+    private func slider(_ title: LocalizedStringKey, _ value: Binding<Double>, _ range: ClosedRange<Double>,
                         format: @escaping (Double) -> String) -> some View {
         HStack {
             Text(title).font(.footnote).frame(width: 110, alignment: .leading)

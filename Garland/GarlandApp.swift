@@ -9,6 +9,7 @@ struct GarlandApp: App {
     @State private var mapStore = LEDMapStore()
     @State private var lightScenes = LightSceneStore()
     @State private var constructor: ConstructorEngine
+    @AppStorage(Lang.key) private var language = ""
 
     init() {
         let bt = BluetoothManager()
@@ -32,6 +33,8 @@ struct GarlandApp: App {
                 .environment(lightScenes)
                 .environment(constructor)
                 .preferredColorScheme(.dark)
+                .environment(\.locale, Lang.locale(language))
+                .id(language)      // смена языка перерисовывает всё, включая строки из tr()
         }
     }
 }

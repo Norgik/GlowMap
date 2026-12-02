@@ -5,6 +5,7 @@ struct MoreView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var showWLED = false
     @State private var showScan = false
+    @State private var showTreeScan = false
     @State private var showMap = false
     @State private var showLegacy = false
     @State private var showLab = false
@@ -15,16 +16,26 @@ struct MoreView: View {
     @State private var showBoards = false
 
     @AppStorage("ui.advanced") private var advanced = false
+    @AppStorage(Lang.key) private var language = ""
 
     var body: some View {
         NavigationStack {
             List {
                 Section {
                     Button { showBoards = true } label: { Label("Подключить или выбрать гирлянду", systemImage: "lightbulb.led") }
-                    Button { showScan = true } label: { Label("Отсканировать гирлянду камерой", systemImage: "camera.viewfinder") }
+                    Button { showScan = true } label: { Label("Сканировать: окно или стена", systemImage: "camera.viewfinder") }
+                    Button { showTreeScan = true } label: { Label("Сканировать ёлку (с 4 сторон)", systemImage: "tree.fill") }
                     Button { showSchedule = true } label: { Label("Расписание", systemImage: "clock") }
                 } header: { Text("Гирлянда") } footer: {
                     Text("Сканирование строит карту расположения светодиодов и сразу записывает её в гирлянду — после этого объёмные эффекты идут по её форме. Повторять только когда гирлянду перевесили.")
+                }
+
+                Section {
+                    Picker(selection: $language) {
+                        Text("Как в телефоне").tag("")
+                        Text(verbatim: "Русский").tag("ru")
+                        Text(verbatim: "Norsk").tag("nb")
+                    } label: { Label("Язык", systemImage: "globe") }
                 }
 
                 Section {
@@ -56,6 +67,7 @@ struct MoreView: View {
             .sheet(isPresented: $showText) { TextEffectView() }
             .sheet(isPresented: $showConstructor) { ConstructorView() }
             .fullScreenCover(isPresented: $showScan) { ScanView() }
+            .fullScreenCover(isPresented: $showTreeScan) { ScanView(treeMode: true) }
             .fullScreenCover(isPresented: $showMap) { MapView() }
             .fullScreenCover(isPresented: $showLegacy) { LegacyWrapper { ContentView() } }
             .sheet(isPresented: $showLab) { PixelLabView() }

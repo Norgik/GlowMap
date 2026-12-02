@@ -8,10 +8,10 @@ enum MapEffect: String, CaseIterable, Identifiable {
     var id: String { rawValue }
     var title: String {
         switch self {
-        case .verify: "Проверка"
-        case .gradient: "Градиент"
-        case .wave: "Волна"
-        case .paint: "Рисование"
+        case .verify: tr("Проверка")
+        case .gradient: tr("Градиент")
+        case .wave: tr("Волна")
+        case .paint: tr("Рисование")
         }
     }
     var systemImage: String {

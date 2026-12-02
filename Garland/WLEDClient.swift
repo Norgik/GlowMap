@@ -35,10 +35,10 @@ final class WLEDClient {
         case idle, searching, connecting, ready, error(String)
         var title: String {
             switch self {
-            case .idle: "WLED не выбран"
-            case .searching: "Поиск WLED в сети…"
-            case .connecting: "Подключение к WLED…"
-            case .ready: "WLED готов"
+            case .idle: tr("WLED не выбран")
+            case .searching: tr("Поиск WLED в сети…")
+            case .connecting: tr("Подключение к WLED…")
+            case .ready: tr("WLED готов")
             case .error(let m): "WLED: \(m)"
             }
         }
@@ -116,7 +116,7 @@ final class WLEDClient {
         }
         b.stateUpdateHandler = { [weak self] state in
             if case .failed(let e) = state {
-                Task { @MainActor in self?.phase = .error("поиск: \(e.localizedDescription)") }
+                Task { @MainActor in self?.phase = .error(tr("поиск: \(e.localizedDescription)")) }
             }
         }
         browser = b
@@ -125,7 +125,7 @@ final class WLEDClient {
         Task { [weak self] in
             try? await Task.sleep(for: .seconds(10))
             guard let self, self.phase == .searching else { return }
-            self.phase = .error("по Bonjour не найден — введите IP вручную")
+            self.phase = .error(tr("по Bonjour не найден — введите IP вручную"))
         }
     }
 
@@ -262,7 +262,7 @@ final class WLEDClient {
         do {
             let (data, _) = try await session.data(for: req)
             let ok = (try? JSONSerialization.jsonObject(with: data) as? [String: Any])?["success"] as? Bool ?? false
-            if !ok { lastError = "WLED отклонил команду" }
+            if !ok { lastError = tr("WLED отклонил команду") }
             return ok
         } catch {
             lastError = error.localizedDescription
@@ -333,9 +333,9 @@ final class WLEDClient {
         case direct, map2D(w: Int, h: Int), unknown
         var title: String {
             switch self {
-            case .direct: "прямой (1:1)"
-            case .map2D(let w, let h): "карта 2D \(w)×\(h)"
-            case .unknown: "неизвестно"
+            case .direct: tr("прямой (1:1)")
+            case .map2D(let w, let h): tr("карта 2D \(w)×\(h)")
+            case .unknown: tr("неизвестно")
             }
         }
     }
@@ -370,7 +370,7 @@ final class WLEDClient {
             }
             try? await Task.sleep(for: .seconds(2))
         }
-        lastError = "WLED не вернулся в прямой режим"
+        lastError = tr("WLED не вернулся в прямой режим")
         return false
     }
 
@@ -389,7 +389,7 @@ final class WLEDClient {
             let (resp, http) = try await session.data(for: req)
             let text = String(data: resp, encoding: .utf8) ?? ""
             guard (http as? HTTPURLResponse)?.statusCode == 200, text.contains("Uploaded") else {
-                lastError = "WLED не принял файл: \(text.prefix(80))"; return false
+                lastError = tr("WLED не принял файл: \(String(text.prefix(80)))"); return false
             }
             return true
         } catch {
@@ -410,14 +410,31 @@ final class WLEDClient {
     }
 
     /// Встроенный эффект WLED (работает автономно). `speed`/`intensity` 0…255, `palette` — id палитры.
-    func setEffect(_ id: Int, speed: Int = 128, intensity: Int = 128, palette: Int = 0, brightness: Int? = nil) async {
+    func setEffect(_ id: Int, speed: Int = 128, intensity: Int = 128, palette: Int = 0, brightness: Int? = nil, tint: RGB? = nil) async {
         var seg = fullSegment
-        seg["frz"] = false; seg["fx"] = id; seg["sx"] = speed; seg["ix"] = intensity; seg["pal"] = palette
-        // Цвета сегмента: многие эффекты берут их вместо палитры, если палитра «своя» (0)
-        seg["col"] = [[255, 120, 0], [0, 80, 255], [0, 0, 0]]
+        seg["frz"] = false; seg["fx"] = id; seg["sx"] = speed; seg["ix"] = intensity
+        // fxdef: при смене эффекта WLED сбрасывает его скрытые настройки (галочки, доп. ползунки) к заводским.
+        // Без этого они достаются от предыдущего эффекта: «Радуга», например, стояла на месте.
+        seg["fxdef"] = true
+        let look = Self.effectLook(for: id, palette: palette, tint: tint)
+        seg["pal"] = look.palette; seg["col"] = look.colors
         var body: [String: Any] = ["on": true, "live": false, "transition": 3, "seg": [seg]]
         if let brightness { body["bri"] = brightness }
         await postState(body)
+    }
+
+    /// Палитра и цвета сегмента для эффекта.
+    /// Без своего цвета — зашитая палитра эффекта. Со своим — палитра WLED №4 «градиент цветов»:
+    /// от приглушённого выбранного цвета к яркому, так эффект целиком уходит в оттенки одного цвета.
+    /// «Бегущий огонёк» цвета берёт напрямую: первый — точка, второй — фон (чёрный), третий — почти
+    /// чёрный, иначе WLED рисует вторую точку рядом.
+    nonisolated static func effectLook(for id: Int, palette: Int, tint: RGB?) -> (palette: Int, colors: [[Int]]) {
+        func arr(_ c: RGB, _ k: Double = 1) -> [Int] { [Int(Double(c.red) * k), Int(Double(c.green) * k), Int(Double(c.blue) * k)] }
+        if id == CuratedEffect.runningLightID {
+            return (0, [arr(tint ?? RGB(red: 255, green: 150, blue: 40)), [0, 0, 0], [1, 1, 1]])
+        }
+        if let tint { return (4, [arr(tint), arr(tint, 0.25), [0, 0, 0]]) }
+        return (palette, [[255, 120, 0], [0, 80, 255], [0, 0, 0]])
     }
 
     /// Подборка 2D-эффектов WLED 16 (id из /json/eff этой прошивки), которые хорошо смотрятся на гирлянде.
@@ -549,6 +566,37 @@ final class WLEDClient {
 
     func applyPreset(id: Int) async -> Bool { await postState(["ps": id]) }
 
+    /// Пресет-команда: хранит не состояние гирлянды, а короткую команду («включить», «выключить»).
+    /// Проверено на WLED 16.0.1: команда при сохранении ещё и выполняется.
+    func saveCommandPreset(id: Int, name: String, command: [String: Any]) async -> Bool {
+        var body = command
+        body["psave"] = id; body["o"] = true; body["n"] = name
+        return await postState(body)
+    }
+
+    /// Что гирлянда включает сама после подачи питания (0 — ничего). В память платы пишем, только если значение меняется.
+    func setBootPreset(_ id: Int) async -> Bool {
+        if let host, let (data, _) = try? await session.data(from: URL(string: "http://\(host)/json/cfg")!),
+           let j = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+           let d = j["def"] as? [String: Any], d["ps"] as? Int == id { return true }
+        return await post(path: "/json/cfg", body: ["def": ["ps": id]])
+    }
+
+    var hasMap: Bool {
+        if case .map2D = addressingMode { return true }
+        return false
+    }
+
+    /// Включить сцену — цвет или эффект. Сцены конструктора считает телефон, сюда они не попадают.
+    func apply(_ s: LightScene) async {
+        if let c = s.color {
+            await setSolid(c, brightness: s.brightness)
+        } else if let e = s.effect {
+            let l = CuratedEffect.resolve(fx: e, palette: s.palette, speed: s.speed, intensity: s.intensity, mapped: hasMap)
+            await setEffect(l.fx, speed: l.speed, intensity: l.intensity, palette: l.palette, brightness: s.brightness, tint: s.tint)
+        }
+    }
+
     func deletePreset(id: Int) async -> Bool { await postState(["pdel": id]) }
 
     /// Пресет-плейлист: по кругу переключает пресеты `ids` с длительностью `seconds` каждый.
@@ -559,7 +607,9 @@ final class WLEDClient {
             "transition": Array(repeating: Int(transitionSeconds * 10), count: presetIDs.count),
             "repeat": 0, "end": 0, "r": false
         ]
-        return await postState(["playlist": pl, "psave": id, "n": name])
+        // "o": без этой пометки WLED 16 сохраняет не плейлист, а снимок текущего состояния (проверено на плате).
+        // С ней плейлист записывается в пресет и сразу запускается.
+        return await postState(["on": true, "playlist": pl, "psave": id, "o": true, "n": name])
     }
 
     /// Запустить плейлист сразу (без сохранения).

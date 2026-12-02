@@ -1,0 +1,74 @@
+{
+  "sourceLanguage": "ru",
+  "strings": {
+    "CFBundleDisplayName": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Гирлянда"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lyslenke"
+          }
+        }
+      }
+    },
+    "NSBluetoothAlwaysUsageDescription": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Bluetooth нужен для подключения к гирлянде и управления её цветом и яркостью."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth trengs for å koble til lyslenken og styre farge og lysstyrke."
+          }
+        }
+      }
+    },
+    "NSCameraUsageDescription": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Камера нужна, чтобы построить карту расположения светодиодов гирлянды."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kameraet trengs for å lage et kart over hvor lysdiodene i lyslenken henger."
+          }
+        }
+      }
+    },
+    "NSLocalNetworkUsageDescription": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Нужен доступ к локальной сети, чтобы найти контроллер WLED и отправлять ему кадры по Wi‑Fi."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appen trenger tilgang til lokalt nettverk for å finne WLED-kontrolleren og sende bilder til den via Wi‑Fi."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

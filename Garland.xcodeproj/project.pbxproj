@@ -151,11 +151,11 @@
 				};
 			};
 			buildConfigurationList = AA00000000000000000000L0 /* Build configuration list for PBXProject "Garland" */;
-			developmentRegion = en;
+			developmentRegion = ru;
 			hasScannedForEncodings = 0;
 			knownRegions = (
-				en,
 				ru,
+				nb,
 				Base,
 			);
 			mainGroup = AA00000000000000000000G1;

@@ -11,12 +11,12 @@ struct ConstructorSpec: Codable, Hashable {
         var id: String { rawValue }
         var title: String {
             switch self {
-            case .colorBlend: "Перелив"
-            case .stripes: "Полосы"
-            case .gradient: "Градиент"
-            case .spiral: "Спираль"
-            case .rings: "Кольца"
-            case .plasma: "Плазма"
+            case .colorBlend: tr("Перелив")
+            case .stripes: tr("Полосы")
+            case .gradient: tr("Градиент")
+            case .spiral: tr("Спираль")
+            case .rings: tr("Кольца")
+            case .plasma: tr("Плазма")
             }
         }
         var icon: String {

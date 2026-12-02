@@ -10,16 +10,31 @@ struct ScheduleView: View {
     @State private var offTime = Calendar.current.date(from: DateComponents(hour: 23, minute: 30)) ?? .now
     @State private var onEnabled = true
     @State private var offEnabled = true
-    @State private var onScene: UUID?
-    @State private var playlistSelection: Set<UUID> = []
+    /// Что показывать: "" — не выбрано, "all" — все сцены по очереди, иначе id одной сцены. Хранится отдельно для каждой гирлянды.
+    @State private var choice = ""
     @State private var playlistSeconds = 120.0
     @State private var status: String?
     @State private var deviceTime: String?
     @State private var busy = false
 
-    /// Пресеты WLED, которые занимает приложение: 1…40 — сцены по порядку, 200 — плейлист, 201 — «выключить».
-    private let playlistPresetID = 200
+    /// Пресеты WLED, которые занимает приложение: 1…40 — сцены по порядку; 200 — «что показывать»
+    /// (одна сцена или плейлист): его же гирлянда включает после подачи питания и вечером по таймеру;
+    /// 201 — «выключить», 202 — «просто включить».
+    private let playPresetID = 200
     private let offPresetID = 201
+    private let onPresetID = 202
+
+    private var plainScenes: [LightScene] { scenes.scenes.filter { $0.constructor == nil } }
+    private var choiceKey: String { "playlist.choice." + (wled.host ?? "") }
+    private var secondsKey: String { "playlist.seconds." + (wled.host ?? "") }
+    private var choiceTitle: String? {
+        if choice == "all" { return tr("все сцены по очереди") }
+        return (plainScenes.first { $0.id.uuidString == choice }?.name).map(trKey)
+    }
+    private var intervalText: String {
+        let s = Int(playlistSeconds)
+        return s < 60 ? tr("\(s) с") : (s % 60 == 0 ? tr("\(s / 60) мин") : tr("\(s / 60) мин \(s % 60) с"))
+    }
 
     var body: some View {
         NavigationStack {
@@ -31,50 +46,39 @@ struct ScheduleView: View {
                     }
                 } footer: { Text("Таймеры работают по часам контроллера; он берёт время из интернета (NTP).") }
 
-                Section("Включать вечером") {
-                    Toggle("Включено", isOn: $onEnabled)
-                    DatePicker("Время", selection: $onTime, displayedComponents: .hourAndMinute)
-                    Picker("Сцена", selection: $onScene) {
-                        Text("Последнее состояние").tag(UUID?.none)
-                        ForEach(scenes.scenes.filter { $0.constructor == nil }) { s in Text(s.name).tag(UUID?.some(s.id)) }
+                Section {
+                    ForEach(plainScenes) { s in
+                        choiceRow(trKey(s.name), icon: s.color != nil ? "circle.fill" : "sparkles", selected: choice == s.id.uuidString) {
+                            Task { await choose(scene: s) }
+                        }
                     }
-                }
-                Section("Выключать ночью") {
-                    Toggle("Включено", isOn: $offEnabled)
-                    DatePicker("Время", selection: $offTime, displayedComponents: .hourAndMinute)
-                }
-                Section {
-                    Button {
-                        Task { await saveTimers() }
-                    } label: { HStack { Label("Записать расписание в WLED", systemImage: "clock.badge.checkmark"); Spacer(); if busy { ProgressView() } } }
-                    .disabled(!wled.isReady || busy)
-                } footer: { Text("Сцены конструктора в расписании не участвуют — их считает телефон.") }
-
-                Section {
-                    ForEach(scenes.scenes.filter { $0.constructor == nil }) { s in
-                        Button {
-                            if playlistSelection.contains(s.id) { playlistSelection.remove(s.id) } else { playlistSelection.insert(s.id) }
-                        } label: {
-                            HStack {
-                                Image(systemName: playlistSelection.contains(s.id) ? "checkmark.circle.fill" : "circle")
-                                Text(s.name)
-                                Spacer()
+                    if plainScenes.count > 1 {
+                        choiceRow(tr("Все по очереди"), icon: "repeat", selected: choice == "all") { Task { await chooseAll() } }
+                    }
+                    if choice == "all" {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("Смена каждые \(intervalText)").font(.subheadline)
+                            Slider(value: $playlistSeconds, in: 10...900, step: 10) { editing in
+                                if !editing { Task { await chooseAll() } }
                             }
                         }
-                        .tint(.primary)
                     }
-                    HStack {
-                        Text("По \(Int(playlistSeconds)) с каждая")
-                        Slider(value: $playlistSeconds, in: 10...900, step: 10)
-                    }
-                    HStack {
-                        Button("Запустить сейчас") { Task { await runPlaylist(save: false) } }
-                        Spacer()
-                        Button("Сохранить как плейлист") { Task { await runPlaylist(save: true) } }
-                    }
-                    .disabled(playlistSelection.isEmpty || !wled.isReady || busy)
-                } header: { Text("Плейлист") } footer: {
-                    Text("Выбранные сцены будут сменять друг друга по кругу. Сохранённый плейлист доступен в WLED как пресет №\(playlistPresetID) и может быть сценой для вечернего включения.")
+                } header: { Text("Что показывать") } footer: {
+                    Text("Нажмите — включится сразу, остальное выключится. Этот же выбор гирлянда запустит сама: после включения в розетку и вечером по расписанию. Сцены добавляются на главном экране.")
+                }
+                .disabled(!wled.isReady || busy)
+
+                Section {
+                    Toggle("Включать вечером", isOn: $onEnabled)
+                    if onEnabled { DatePicker("Время включения", selection: $onTime, displayedComponents: .hourAndMinute) }
+                    Toggle("Выключать ночью", isOn: $offEnabled)
+                    if offEnabled { DatePicker("Время выключения", selection: $offTime, displayedComponents: .hourAndMinute) }
+                    Button {
+                        Task { await saveTimers() }
+                    } label: { HStack { Label("Записать расписание в гирлянду", systemImage: "clock.badge.checkmark"); Spacer(); if busy { ProgressView() } } }
+                    .disabled(!wled.isReady || busy)
+                } header: { Text("По часам") } footer: {
+                    Text("Вечером включится: \(choiceTitle ?? tr("то, что горело перед выключением")). Расписание хранится в самой гирлянде, телефон для него не нужен.")
                 }
 
                 if let status { Section { Text(status).font(.caption) } }
@@ -82,7 +86,12 @@ struct ScheduleView: View {
             .navigationTitle("Расписание")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Закрыть") { dismiss() } } }
-            .task { await refresh() }
+            .task {
+                choice = UserDefaults.standard.string(forKey: choiceKey) ?? ""
+                let saved = UserDefaults.standard.double(forKey: secondsKey)
+                if saved >= 10 { playlistSeconds = saved }
+                await refresh()
+            }
         }
     }
 
@@ -102,49 +111,78 @@ struct ScheduleView: View {
         return k + 1
     }
 
+    private func choiceRow(_ title: String, icon: String, selected: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack {
+                Image(systemName: selected ? "largecircle.fill.circle" : "circle").foregroundStyle(selected ? Color.accentColor : .secondary)
+                Image(systemName: icon).font(.caption).foregroundStyle(.secondary).frame(width: 20)
+                Text(title)
+                Spacer()
+                if selected && busy { ProgressView() }
+            }
+        }
+        .tint(.primary)
+    }
+
+    private func remember(_ value: String) {
+        choice = value
+        UserDefaults.standard.set(value, forKey: choiceKey)
+        UserDefaults.standard.set(playlistSeconds, forKey: secondsKey)
+    }
+
     /// Применить сцену к WLED и сохранить как пресет.
     private func storePreset(_ s: LightScene) async -> Int? {
         guard let id = presetID(for: s) else { return nil }
-        if let c = s.color { await wled.setSolid(c, brightness: s.brightness) }
-        else if let e = s.effect { await wled.setEffect(e, speed: s.speed, intensity: s.intensity, palette: s.palette, brightness: s.brightness) }
+        await wled.apply(s)
         _ = await wled.savePreset(id: id, name: s.name)
+        // WLED записывает пресет чуть позже запроса; не даём следующей сцене попасть в него
+        try? await Task.sleep(for: .milliseconds(400))
         return id
+    }
+
+    /// Одна сцена: включается сразу и становится тем, что гирлянда запускает сама.
+    private func choose(scene s: LightScene) async {
+        busy = true; defer { busy = false }
+        remember(s.id.uuidString)
+        await wled.apply(s)                    // смена цвета или эффекта сама останавливает плейлист
+        let saved = await wled.savePreset(id: playPresetID, name: s.name)
+        let boot = await wled.setBootPreset(playPresetID)
+        status = saved && boot ? tr("Горит «\(trKey(s.name))». Гирлянда запомнила выбор.") : (wled.lastError ?? tr("Не удалось записать в гирлянду"))
+    }
+
+    /// Все сцены по кругу: запускается сразу и становится тем, что гирлянда запускает сама.
+    private func chooseAll() async {
+        busy = true; defer { busy = false }
+        remember("all")
+        var ids: [Int] = []
+        for s in plainScenes { if let id = await storePreset(s) { ids.append(id) } }
+        guard !ids.isEmpty else { status = tr("Нет сцен"); return }
+        let secs = Array(repeating: Int(playlistSeconds), count: ids.count)
+        var ok = await wled.savePlaylist(id: playPresetID, name: "Все по очереди", presetIDs: ids, seconds: secs)
+        if ok {
+            try? await Task.sleep(for: .milliseconds(400))
+            ok = await wled.applyPreset(id: playPresetID)
+        }
+        let boot = await wled.setBootPreset(playPresetID)
+        status = ok && boot ? tr("Сцены сменяются по очереди, каждые \(intervalText). Гирлянда запомнила выбор.")
+                            : (wled.lastError ?? tr("Не удалось записать в гирлянду"))
     }
 
     private func saveTimers() async {
         busy = true; defer { busy = false }
         _ = await wled.enableNTP()
-        // пресет «выключить»
-        await wled.setPower(false)
-        _ = await wled.savePreset(id: offPresetID, name: "Выключить")
-        await wled.setPower(true)
-        var onPreset = 0
-        if let sid = onScene, let s = scenes.scenes.first(where: { $0.id == sid }), let id = await storePreset(s) { onPreset = id }
+        // Команда при сохранении выполняется, поэтому «включить» идёт последней — гирлянда остаётся гореть
+        _ = await wled.saveCommandPreset(id: offPresetID, name: "Off", command: ["on": false])
+        try? await Task.sleep(for: .milliseconds(400))
+        _ = await wled.saveCommandPreset(id: onPresetID, name: "On", command: ["on": true])
+        let onPreset = choice.isEmpty ? onPresetID : playPresetID
         let onC = Calendar.current.dateComponents([.hour, .minute], from: onTime)
         let offC = Calendar.current.dateComponents([.hour, .minute], from: offTime)
         let ok = await wled.writeTimers([
             .init(enabled: onEnabled, hour: onC.hour ?? 17, minute: onC.minute ?? 0, presetID: onPreset),
             .init(enabled: offEnabled, hour: offC.hour ?? 23, minute: offC.minute ?? 30, presetID: offPresetID),
         ])
-        status = ok ? "Расписание записано в WLED" : (wled.lastError ?? "Не удалось записать")
+        status = ok ? tr("Расписание записано в гирлянду") : (wled.lastError ?? tr("Не удалось записать"))
         await refresh()
-    }
-
-    private func runPlaylist(save: Bool) async {
-        busy = true; defer { busy = false }
-        var ids: [Int] = []
-        for s in scenes.scenes where playlistSelection.contains(s.id) {
-            if let id = await storePreset(s) { ids.append(id) }
-        }
-        guard !ids.isEmpty else { status = "Нет сцен"; return }
-        let secs = Array(repeating: Int(playlistSeconds), count: ids.count)
-        let ok: Bool
-        if save {
-            ok = await wled.savePlaylist(id: playlistPresetID, name: "Плейлист", presetIDs: ids, seconds: secs)
-            if ok { _ = await wled.applyPreset(id: playlistPresetID) }
-        } else {
-            ok = await wled.startPlaylist(presetIDs: ids, seconds: secs)
-        }
-        status = ok ? "Плейлист \(save ? "сохранён и " : "")запущен: \(ids.count) сцен" : (wled.lastError ?? "Ошибка")
     }
 }
