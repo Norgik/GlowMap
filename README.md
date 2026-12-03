@@ -1,174 +1,97 @@
 # GlowMap
 
-**Twinkly-style control for cheap addressable fairy lights.** An iOS app (SwiftUI) that
-maps every LED of a WS281x string with the phone camera and then drives shape-aware effects —
-either computed on the phone (DDP, 30 fps) or uploaded into [WLED](https://kno.wled.ge) as a
-2D `ledmap.json` so the ESP32 runs them autonomously.
+**English** · [Русский](README.ru.md)
 
-- Camera mapping: flat (window, wall) and **tree** (four views, cone unwrap); outlier filter by wire
-  continuity, neighbour fill, layout rotate/flip, tap-to-verify.
-- WLED over Wi‑Fi: discovery, live preview (WebSocket), 16 curated 2D effects with baked palettes,
-  scenes, effect constructor (stripes, gradient, spiral, rings, plasma, sparkles), scrolling text,
-  schedule and playlists stored in the controller, strip length 100/200/custom.
-- Legacy BLE stage for the stock `LEDDMX-00` controller (LED LAMP app family): colour, brightness,
-  effects, pause, plus a full protocol write-up of what that firmware can and cannot do
-  (`docs/PIXEL-TEST.md`).
+An iPhone app that turns a cheap addressable fairy-light string into a smart one: pick a colour or
+an effect, save scenes, set a schedule — and, if you want, map every LED with the phone camera so
+effects follow the real shape of your window, wall or Christmas tree.
 
-Hardware used: 200-LED USB fairy string (JH-CLD-01), ESP32 DevKit with WLED 16.0.1 on GPIO18
-through a 220 Ω resistor, powered from the board's USB‑C. See `docs/ESP32.md` for wiring and the
-WLED pitfalls (2D addressing, frozen segments, direct mode before scanning).
+The string is driven by an ESP32 board running the open-source [WLED](https://kno.wled.ge)
+firmware. The app talks to the board over your home Wi‑Fi; no cloud, no account.
 
-The UI is in Russian. Requires Xcode 16+, iOS 17+, a physical iPhone (camera, Bluetooth, local
-network).
+> The app's interface is available in **Russian and Norwegian**. There is no English interface
+> yet. The app is not in the App Store — you build it from this repository with Xcode (see below).
 
-**License: PolyForm Noncommercial 1.0.0** — free for personal, hobby, educational and research
-use, including modifications and sharing. Selling it, or using it in a commercial product or
-service, is not permitted without the author's written permission. See `LICENSE`.
+## What it does
 
----
+- **Everyday control** — on/off, brightness, colour, speed.
+- **17 ready-made effects** — running light, waterfall, rain, snowflakes, fire, candles, aurora,
+  waves, plasma, fireworks, rainbow, meteors and others. Tap a colour while an effect is running
+  and the effect is recoloured instead of being replaced.
+- **Works with or without a map** — on a plain strip, effects that need a 2D shape are replaced by
+  a similar-looking strip effect automatically.
+- **Scenes** — save the current look under a name and bring it back with one tap.
+- **Schedule** — choose one scene, or all scenes in turn, and switch-on / switch-off times. This is
+  stored in the board itself, so it keeps working when the phone is away, and the chosen scene
+  comes back after a power cut.
+- **Camera mapping** — the app lights the LEDs one by one and finds each of them in the camera
+  image. Two modes: a flat surface (window, wall) and a **tree**, shot from four sides. The map is
+  uploaded to the board, and shape-aware effects then run on the board on their own.
+- **Several strings** — a list of boards with their names; add a new one with a step-by-step
+  wizard that lets you pick your home network and type only its password.
+- **Advanced section** — effect constructor (stripes, gradient, spiral, rings, plasma, sparkles),
+  scrolling text, map check and drawing, board details.
 
-# Гирлянда — iOS-приложение для LEDDMX-00 (JH-CLD-01)
+## What you need
 
-SwiftUI + CoreBluetooth. Управляет родным BLE-контроллером гирлянды через сервис `FFE0`,
-характеристику `FFE1`. Протокол проверен на реальной гирлянде LEDDMX-00-698A (22.10.2026): цвет, включение,
-выключение, аппаратная яркость и встроенные эффекты.
-
-| Команда | Пакет |
+| | |
 |---|---|
-| Цвет (RGB) | `7B FF 07 RR GG BB 00 FF BF` |
-| Включить | `7B FF 04 03 FF FF FF FF BF` |
-| Выключить | `7B FF 04 02 FF FF FF FF BF` |
-| Яркость PP % | `7B FF 01 AA PP 00 FF FF BF`, AA = PP×32/100 |
-| Эффект II (0…210) | `7B FF 03 II FF FF FF FF BF` |
+| Lights | A WS281x addressable string (one chip per LED), 5 V. Developed with 100- and 200-LED USB strings (JH-CLD-01). |
+| Controller | ESP32 DevKit with WLED 16.0.1, data on GPIO18 through a 220–470 Ω resistor. |
+| Network | 2.4 GHz Wi‑Fi (the ESP32 does not use 5 GHz). |
+| Phone | iPhone with iOS 17 or newer. |
+| To build | A Mac with Xcode 16 or newer and an Apple ID. |
 
-## Требования
+Wiring, WLED settings and the pitfalls found along the way are in [docs/ESP32.md](docs/ESP32.md)
+(in Russian).
 
-- Xcode 16 или новее (проект использует синхронизированные группы файлов).
-- iOS 17.0+ (deployment target).
-- Физический iPhone: в симуляторе CoreBluetooth недоступен, приложение покажет
-  «Bluetooth LE недоступен» — это нормально.
+## Install
 
-## Запуск на iPhone
+1. Flash WLED to the ESP32 with the web installer at [install.wled.me](https://install.wled.me)
+   and wire the string as described in [docs/ESP32.md](docs/ESP32.md).
+2. Clone this repository and open `Garland.xcodeproj` in Xcode.
+3. Select the **Garland** target → *Signing & Capabilities* → choose your Team, and change the
+   Bundle Identifier (`com.norgik.Garland`) to your own.
+4. On the iPhone, turn on Developer Mode (Settings → Privacy & Security → Developer Mode),
+   connect it to the Mac, select it as the destination and press ▶.
+5. On first launch allow access to the local network — without it the app cannot find the board.
+   The camera is needed only for mapping.
 
-1. Открыть `Garland.xcodeproj`.
-2. Выбрать target **Garland** → вкладка *Signing & Capabilities* → указать свою Team
-   (Apple ID достаточно для личного устройства).
-3. При необходимости поменять `Bundle Identifier` (`com.norgik.Garland`) на уникальный.
-4. Подключить iPhone, выбрать его как destination, нажать ▶.
-5. На телефоне разрешить Bluetooth при первом запросе.
+With a free Apple ID the installed app works for 7 days and then has to be installed again; with a
+paid developer account — for a year.
 
-Перед проверкой **закрыть LED LAMP и отключиться в nRF Connect** — контроллер держит одно
-соединение.
+## First start
 
-## Тесты
+1. Plug the string in. A new board creates its own Wi‑Fi network called `WLED-AP`.
+2. In the app choose *add a string* and follow the wizard: connect the phone to `WLED-AP` when it
+   asks, pick your home network, type its password, then give the string a name and the number
+   of LEDs.
+3. The board appears in the list — from here on the app finds it by itself.
+4. Optional: scan the string with the camera (*flat wall* or *tree* on the home screen). Repeat
+   only after the string has been re-hung.
 
-```bash
-xcodebuild test -project Garland.xcodeproj -scheme Garland -destination 'platform=iOS Simulator,name=iPhone 17' CODE_SIGNING_ALLOWED=NO
-```
+## For developers
 
-Тесты кодировщика подтверждают три проверенных пакета
-(`7BFF07FF000000FFBF`, `7BFF0700FF0000FFBF`, `7BFF070000FF00FFBF`), длину 9 байтов,
-порядок RGB и то, что пакет — бинарные байты, а не UTF-8 строка HEX.
+- SwiftUI, no third-party dependencies. WLED is controlled through its JSON API, live preview
+  through WebSocket, phone-computed effects through DDP (UDP 4048).
+- Strings live in String Catalogs (`Localizable.xcstrings`, `InfoPlist.xcstrings`); the source
+  language is Russian, so the keys are Russian phrases. Adding a language means adding a column
+  there and one entry in `Localization.swift`.
+- Tests:
 
-## Структура
+  ```bash
+  xcodebuild test -project Garland.xcodeproj -scheme Garland -destination 'platform=iOS Simulator,name=iPhone 17'
+  ```
 
-| Файл | Обязанность |
-|---|---|
-| `GarlandProtocol.swift` | Только формирование байтов пяти проверенных команд |
-| `BluetoothManager.swift` | Поиск по имени `LEDDMX-00*`, подключение, обнаружение FFE0/FFE1, очередь записи, подписка на уведомления, журнал |
-| `GarlandState.swift` | Фазы соединения, последние *запрошенные* параметры, записи журнала |
-| `GarlandDevice.swift` | Найденное устройство, UUID-константы |
-| `SavedColorsStore.swift` | Сцены (цвет + яркость) в UserDefaults |
-| `ColorMath.swift` | HSV⇄RGB, колесо цвета |
-| `EffectsSection.swift` | Перебор встроенных эффектов контроллера, пользовательские названия |
-| `PhoneEffects.swift` | Эффекты, рассчитываемые телефоном (перелив, дыхание, свеча), и их цикл отправки |
-| `PixelLabView.swift` | Лаборатория пикселей: ручная проверка непроверенных команд (конфигурация ленты, «защёлка», DIY-палитра, скорость, 2A-запрос) |
-| `ContentView.swift` | Главный экран |
-| `DevicePickerView.swift` | Список найденных гирлянд, переподключение, «забыть» |
-| `DiagnosticsView.swift` | Журнал TX/RX, ручная HEX-команда, быстрые тесты команд протокола |
+- The project started with the string's stock Bluetooth controller (`LEDDMX-00`, LED LAMP app
+  family). Those screens are still in the app under *Developer*; the protocol notes are in
+  [docs/BLE.md](docs/BLE.md), [docs/PIXEL-TEST.md](docs/PIXEL-TEST.md) and
+  [docs/SNIFF.md](docs/SNIFF.md) (in Russian).
 
-## Как устроена отправка
+## License
 
-- Предпочтительно `.withoutResponse`; если характеристика его не объявит — `.withResponse`.
-- Учитывается `canSendWriteWithoutResponse`, очередь возобновляется из
-  `peripheralIsReady(toSendWriteWithoutResponse:)`.
-- Потоки от колеса (цвет) и ползунка (яркость) хранятся как **одно последнее значение каждый**
-  и уходят не чаще ~10 раз/с (стартовый параметр приложения, не предел контроллера).
-  При отпускании — обязательная немедленная отправка последнего значения.
-- Дискретные команды (питание, эффект, диагностика) идут отдельной FIFO-очередью с приоритетом.
-- Если гирлянда выключена из приложения, выбор цвета/эффекта/сцены сначала шлёт «включить».
-- «Готово к управлению» показывается только после обнаружения FFE1 с правом записи,
-  не после `didConnect`.
+**PolyForm Noncommercial 1.0.0** — free for personal, hobby, educational and research use,
+including modifications and sharing. Selling it, or using it in a commercial product or service,
+is not permitted without the author's written permission. See [LICENSE](LICENSE).
 
-## Яркость и эффекты
-
-Яркость — аппаратная команда контроллера (0…100 %). Эффекты — встроенные анимации контроллера
-(бегущие огни, переливы и т. п.) по индексу 0…210; они работают автономно, без телефона.
-Контроллер не сообщает, что делает каждый индекс, поэтому названия пользователь задаёт сам
-(долгое нажатие на плитку → «Переименовать»); они хранятся в UserDefaults. Сцена может
-хранить либо цвет, либо эффект, плюс яркость.
-
-## Живые эффекты (считает телефон)
-
-«Перелив», «Дыхание» и «Свеча» рассчитываются в `PhoneEffectEngine` 20 раз в секунду и уходят
-потоком обычных команд цвета (менеджер ограничивает его до ~10 Гц, лишние значения отбрасываются).
-Ограничения честно показаны в интерфейсе: работают только пока приложение открыто и есть связь;
-на время эффекта отключён автоблок экрана; сворачивание приложения останавливает эффект.
-Эффект телефона и встроенный эффект контроллера взаимоисключающие — выбор одного останавливает
-другой. Математика эффектов — чистые функции, покрытые тестами (`PhoneEffectTests`).
-
-## Попиксельное управление — исследование
-
-См. [docs/PIXEL-TEST.md](docs/PIXEL-TEST.md): разбор семи открытых реализаций, смысл
-DIY-команд, гипотеза «защёлки» через конфигурацию числа пикселей и протокол физического теста.
-Команды лежат в `GarlandProtocol.Experimental` и считаются непроверенными, пока не пройден тест.
-
-## Финальная схема (с 24.10.2026): ESP32 + WLED, главный экран `HomeView`
-
-Корень приложения — `HomeView`: питание, яркость, **живое превью** карты (WebSocket `/ws`,
-`{"lv":true}`), 16 готовых эффектов с зашитыми палитрами (`CuratedEffect`), сцены (`LightSceneStore`),
-конструктор (`Constructor.swift`, `ConstructorView`), «⋯»: расписание и плейлист (`ScheduleView`,
-пресеты/таймеры WLED, NTP), бегущий текст (`TextEffectView`, fx 122), карта (скан, проверка,
-поворот/отражение, загрузка в WLED), раздел «Разработчик» со старыми BLE-экранами.
-
-Сканер умеет две формы: **плоская** (окно, стена) и **ёлка** — четыре ракурса с шагом 90°,
-сшивка в развёртку конуса (`TreeScan.swift`): x — азимут вокруг ствола, y — высота;
-невидимые ни с одной стороны LED координат не получают.
-
-## Второй транспорт: ESP32 + WLED по Wi‑Fi (с 24.10.2026)
-
-Гирлянда может работать от ESP32 с WLED (см. `docs/ESP32.md`). В приложении — иконка Wi‑Fi слева
-вверху → экран **WLED**: поиск по Bonjour `_wled._tcp` или по IP, состояние, быстрые проверки
-(сплошной цвет, пиксели 1·6·11), **сканирование камерой** и **карта с эффектами по форме**.
-
-| Файл | Обязанность |
-|---|---|
-| `WLEDClient.swift` | HTTP JSON (`/json/info`, `/json/state`, `/json/cfg`) и DDP-поток кадров (UDP 4048) |
-| `LEDMap.swift` | Карта `индекс → x,y` с уверенностью и флагом неоднозначности; хранение в Documents |
-| `PixelScanner.swift` | Камера (AVFoundation), базовый кадр при погашенной ленте, по одному LED, разность кадров, центроид; `ScanMath` покрыт тестами |
-| `ScanView.swift` | Подбор экспозиции, тестовый LED, запуск/остановка, результат и сохранение |
-| `MapEffects.swift` | Эффекты по карте: проверка касанием, градиент, волна, рисование (30 fps по DDP) |
-| `MapView.swift` | Карта: точки, касание → подсветка LED, настройки эффектов |
-
-Разрешения: `NSLocalNetworkUsageDescription` + `NSBonjourServices` (локальная сеть), `NSCameraUsageDescription`.
-Невидимые/неоднозначные LED координат не получают и в эффектах не участвуют — вымышленных точек нет.
-
-## Обратная связь от контроллера
-
-Приложение подписывается на уведомления FFE1 и читает её при подключении, но формат ответов
-неизвестен — данные только журналируются в HEX. Интерфейс показывает «отправлено», а не
-«подтверждено устройством».
-
-## Чек-лист проверки на устройстве
-
-Пройдено 22.10.2026 на iPhone 13: поиск `LEDDMX-00-698A`, FFE1 с `Read, Write,
-WriteWithoutResponse, Notify`, три основных цвета, включение/выключение, яркость, эффекты.
-
-Остаётся проверить при каждом изменении: быстрое движение по колесу не копит пакеты в журнале;
-переподключение после пропадания питания; поведение при выключенном Bluetooth.
-
-## Что сознательно НЕ обещано в этой версии
-
-Управление отдельными светодиодами, загрузка собственных анимаций в контроллер, расписание,
-фоновая работа. Команды скорости эффекта, таймера, микрофона и числа LED не исследованы —
-их можно искать через «Произвольную команду» в диагностике.
+GlowMap is an independent project and is not affiliated with WLED or with any lights manufacturer.
